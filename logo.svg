@@ -1,0 +1,31 @@
+<svg width="800" height="150" viewBox="0 0 800 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Color -->
+  <rect width="100%" height="100%" fill="#efe7db" />
+
+  <!-- Logo Text -->
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" 
+        font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+        font-size="34" letter-spacing="4">
+    
+    <!-- Word: ARCHITECTURE -->
+    <tspan fill="#423e3b">A</tspan><tspan fill="#93a4b0">RCHITECTURE</tspan>
+    
+    <!-- Spacer -->
+    <tspan fill="transparent"> </tspan>
+    
+    <!-- Word: DESIGN -->
+    <tspan fill="#423e3b">D</tspan><tspan fill="#93a4b0">ESIGN</tspan>
+    
+    <!-- Spacer -->
+    <tspan fill="transparent"> </tspan>
+    
+    <!-- Word: BUILD -->
+    <tspan fill="#423e3b">B</tspan><tspan fill="#93a4b0">UILD</tspan>
+    
+    <!-- Separator -->
+    <tspan fill="#93a4b0" dx="10">|</tspan>
+    
+    <!-- Acronym: ADB -->
+    <tspan fill="#000000" font-weight="bold" dx="15">ADB</tspan>
+  </text>
+</svg>
