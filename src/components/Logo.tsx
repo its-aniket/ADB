@@ -1,27 +1,18 @@
 'use client';
 
-import type { CSSProperties, PointerEvent } from 'react';
-
-export default function Logo() {
-  function move(event: PointerEvent<HTMLAnchorElement>) {
-    if (event.pointerType !== 'mouse') return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const position = (event.clientX - bounds.left) / bounds.width - 0.5;
-    event.currentTarget.style.setProperty('--logo-tilt', `${position * 5}deg`);
-  }
-  function reset(event: PointerEvent<HTMLAnchorElement>) {
-    event.currentTarget.style.setProperty('--logo-tilt', '0deg');
-  }
-  return <a href="#main" className="adb-logo" aria-label="ADB — Architecture Design Build, home" onPointerMove={move} onPointerLeave={reset} onPointerCancel={reset} style={{ '--logo-tilt': '0deg' } as CSSProperties}>
-    <svg viewBox="0 0 590 58" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <g className="logo-words" fontFamily="Arial, Helvetica, sans-serif" fontSize="27" fontWeight="400" letterSpacing="3.1">
-        <text x="5" y="37" textLength="230" lengthAdjust="spacing" fill="#8a9fac"><tspan fill="#493e35">A</tspan>RCHITECTURE</text>
-        <text x="250" y="37" textLength="113" lengthAdjust="spacing" fill="#8a9fac"><tspan fill="#493e35">D</tspan>ESIGN</text>
-        <text x="378" y="37" textLength="85" lengthAdjust="spacing" fill="#8a9fac"><tspan fill="#493e35">B</tspan>UILD</text>
-      </g>
-      <path className="logo-divider" d="M484 15V43" stroke="#8a9fac" strokeWidth="2"/>
-      <text className="logo-monogram" x="504" y="37" fontFamily="Arial, Helvetica, sans-serif" fontSize="28" fontWeight="700" letterSpacing="4" fill="#111111">ADB</text>
-    </svg>
-  </a>;
+export function SetuMark() {
+  return <svg viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" strokeWidth="11" strokeLinejoin="miter">
+      <path className="setu-stroke" pathLength="1" d="M105 24H48C10 24 8 64 45 64H76C113 64 112 103 75 103H17"/>
+      <path className="setu-stroke" pathLength="1" d="M126 24H344V55C344 120 452 120 452 55V24"/>
+      <path className="setu-stroke" pathLength="1" d="M205 64H126V103H220"/>
+      <path className="setu-stroke" pathLength="1" d="M289 24V108"/>
+    </g>
+    <rect className="setu-square" x="273" y="8" width="32" height="32" fill="#dfb82c"/>
+    <text className="setu-descriptor" x="17" y="149" textLength="435" lengthAdjust="spacing" fontFamily="Arial, Helvetica, sans-serif" fontSize="20" fontWeight="500" fill="currentColor">DESIGN SOLUTIONS</text>
+  </svg>;
 }
 
+export default function Logo() {
+  return <a href="#main" className="setu-logo" aria-label="SETU Design Solutions, home"><SetuMark/></a>;
+}

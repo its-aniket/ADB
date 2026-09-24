@@ -1,7 +1,8 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Logo from './Logo';
+import BrandIntro from './BrandIntro';
 import EnquiryForm from './EnquiryForm';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Plus, X, Menu } from 'lucide-react';
@@ -36,6 +37,11 @@ const clients = [
 ];
 
 export default function Studio() {
+  const [introComplete, setIntroComplete] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
+  const revealHero = useCallback(() => setHeroReady(true), []);
+  const finishIntro = useCallback(() => { setHeroReady(true); setIntroComplete(true); }, []);
+  const [serviceLinesVisible, setServiceLinesVisible] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openService, setOpenService] = useState<number | null>(0);
@@ -47,6 +53,7 @@ export default function Studio() {
   const gallery = selected ? selected.gallery ?? [selected.image] : [];
   const changeImage = (direction: number) => setGalleryIndex(index => (index + direction + gallery.length) % gallery.length);
   const dialog = useRef<HTMLDialogElement>(null);
+  const revealedElements = useRef(new WeakSet<Element>());
   useEffect(() => { if (selected) dialog.current?.showModal(); }, [selected]);
   useEffect(() => {
     if (!selected) return;
@@ -56,8 +63,8 @@ export default function Studio() {
   }, [selected]);
   useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
   useEffect(() => {
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
-    const elements = document.querySelectorAll<HTMLElement>('.hero h1, .section-heading > *, .studio h2, .studio-copy > p, .team h2, .team-intro, .team-grid > div, .contact-heading > *');
+    if (!introComplete || reduceMotion || !('IntersectionObserver' in window)) return;
+    const elements = document.querySelectorAll<HTMLElement>('.hero h1, .section-heading > *, .studio h2, .studio-copy > p, .team h2, .team-intro, .team-grid h3, .team-grid p, .contact-heading > *, .quality-note > *, .client-note, .enquiry-intro > *, .contact-bottom > p');
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -73,7 +80,37 @@ export default function Studio() {
       observer.observe(element);
     });
     return () => { observer.disconnect(); elements.forEach(element => element.classList.remove('reveal-ready', 'is-revealed')); };
-  }, [reduceMotion]);
+  }, [reduceMotion, introComplete]);
+  useEffect(() => {
+    if (!introComplete || reduceMotion || !('IntersectionObserver' in window)) return;
+    const lines = document.querySelectorAll<HTMLElement>('.filters, .services, .service-item, .team-grid > div, .contact-bottom, .enquiry-layout, .text-link');
+    const media = document.querySelectorAll<HTMLElement>('.work-image, .team-portrait, .client-logo');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        revealedElements.current.add(entry.target);
+        entry.target.classList.add('motion-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    const observeEntrance = (element: HTMLElement) => {
+      if (revealedElements.current.has(element)) element.classList.add('motion-visible');
+      else observer.observe(element);
+    };
+    lines.forEach(element => { element.classList.add('draw-ready'); observeEntrance(element); });
+    media.forEach((element, index) => {
+      element.style.setProperty('--entrance-delay', `${(index % 2) * 90}ms`);
+      element.classList.add('media-ready');
+      observeEntrance(element);
+    });
+    return () => {
+      observer.disconnect();
+      [...lines, ...media].forEach(element => {
+        element.classList.remove('draw-ready', 'media-ready', 'motion-visible');
+        element.style.removeProperty('--entrance-delay');
+      });
+    };
+  }, [reduceMotion, filter, introComplete]);
   const closeDialog = () => {
     if (closeTimer.current) return;
     if (reduceMotion) { dialog.current?.close(); setSelected(null); return; }
@@ -83,6 +120,7 @@ export default function Studio() {
     }, 350);
   };
   return <>
+    <BrandIntro onReveal={revealHero} onComplete={finishIntro}/>
     <a href="#main" className="skip-link">Skip to content</a>
     <header className="site-header">
       <Logo/>
@@ -92,11 +130,31 @@ export default function Studio() {
       </nav>
       <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
     </header>
-    <main id="main">
+    <main id="main" data-intro-ready={introComplete} data-hero-ready={heroReady}>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-top"><p className="eyebrow"><span className="status-dot"/> INTERIORS. QUALITY. INTENTION.</p><p className="hero-note">Thoughtful spaces.<br/>Considered down to the last detail.</p></div>
         <h1 id="hero-title">Good spaces.<br/><span>Exceptional</span> <em>details.</em></h1>
         <div className="hero-bottom"><p>Commercial interiors and quality management.<br/>From the first review to the final finish.</p><a className="text-link" href="#work">Explore our work <ArrowDown size={17}/></a></div>
+        <motion.section className="hero-services" aria-labelledby="hero-services-title" data-lines-visible={introComplete && serviceLinesVisible} onViewportEnter={() => setServiceLinesVisible(true)} viewport={{ once: true, amount: 0.15 }}>
+          <h2 id="hero-services-title">Our services</h2>
+          <div className="hero-services-grid">
+            <div className="hero-service">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><motion.path initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }} whileInView={introComplete || reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }} viewport={{ once: true, amount: 0.8 }} transition={{ duration: reduceMotion ? 0 : 1.4, ease: 'easeInOut' }} d="M7 42V15L25 5v37M19 42V25l22-12v29M13 42h21M19 28l13-7"/></svg>
+              <h3>Architectural</h3>
+              <ul>{['Concept', 'Planning', 'Design', 'Execution'].map(item => <li key={item}>{item}</li>)}</ul>
+            </div>
+            <div className="hero-service">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><motion.path initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }} whileInView={introComplete || reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }} viewport={{ once: true, amount: 0.8 }} transition={{ duration: reduceMotion ? 0 : 1.4, delay: reduceMotion ? 0 : 0.15, ease: 'easeInOut' }} d="M4 24 24 5l20 19v18H29V26h15M4 24v18h15"/></svg>
+              <h3>Interior</h3>
+              <ul>{['Residential', 'Commercial', 'Turnkey'].map(item => <li key={item}>{item}</li>)}</ul>
+            </div>
+            <div className="hero-service">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><motion.path initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }} whileInView={introComplete || reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }} viewport={{ once: true, amount: 0.8 }} transition={{ duration: reduceMotion ? 0 : 1.4, delay: reduceMotion ? 0 : 0.3, ease: 'easeInOut' }} d="M15 6h27v27H24M15 6v18H5v18h19V24h10V14H23M15 24h9"/></svg>
+              <h3><abbr title="Project Management Consultancy">PMC</abbr></h3>
+              <ul>{['Planning', 'Coordination', 'Quality', 'Execution'].map(item => <li key={item}>{item}</li>)}</ul>
+            </div>
+          </div>
+        </motion.section>
         <div className="hero-photo"><Image src={imagePath('p11-Image296.jpg')} alt="Light-filled commercial interior with timber desks, planting and carefully detailed finishes" fill priority sizes="100vw"/><div className="photo-label"><span>THE ART OF GETTING IT RIGHT.</span><span>01 / COMMERCIAL INTERIORS</span></div><a className="photo-cta" href="#expertise" aria-label="Explore our expertise"><ArrowUpRight size={30}/></a></div>
       </section>
       <section id="studio" className="studio section-wrap">
@@ -123,7 +181,7 @@ export default function Studio() {
       <section className="team section-wrap"><p className="eyebrow section-label">05 — PERSONAL ATTENTION</p><div><h2>Good work starts<br/>with <em>good people.</em></h2><p className="team-intro">A direct conversation. A shared understanding.<br/>Your project, with the people who care for it.</p><div className="team-grid"><div><div className="team-portrait"><Image src="/images/interior_designer.jpg" alt="Prajakta Kulkarni, Principal Interior Designer" width={480} height={560} sizes="(max-width: 700px) 45vw, 25vw"/></div><h3>Prajakta Kulkarni</h3><p>Principal Interior Designer</p><a href="tel:+919823131050">+91 98231 31050 <ArrowUpRight size={16}/></a></div><div><div className="team-portrait"><Image src="/images/interior%20designer%202.jpeg" alt="Bhairavi Shevade, Principal Interior Designer" width={480} height={560} sizes="(max-width: 700px) 45vw, 25vw"/></div><h3>Bhairavi Shevade</h3><p>Principal Interior Designer</p><a href="tel:+919307928110">+91 93079 28110 <ArrowUpRight size={16}/></a></div></div></div></section>
       <section id="contact" className="contact section-wrap"><p className="eyebrow">LET’S MAKE SOMETHING CONSIDERED.</p><div className="contact-heading"><h2>Your next space.<br/><em>Let’s talk.</em></h2><a href="tel:+919823131050" className="contact-circle" aria-label="Call Prajakta Kulkarni to discuss your project"><ArrowUpRight/></a></div><div className="contact-bottom"><p>Tell us what you have in mind.<br/>We’ll find the right way forward, together.</p><div><span className="eyebrow">START A CONVERSATION</span><a href="tel:+919823131050">+91 98231 31050</a><a href="tel:+919307928110">+91 93079 28110</a></div></div><EnquiryForm/></section>
     </main>
-    <footer className="site-footer"><Logo/><p>Interiors, considered.</p><span>© {new Date().getFullYear()} ADB</span><a href="#main">Back to top <ArrowUp size={13} aria-hidden="true"/></a></footer>
+    <footer className="site-footer"><Logo/><p>Interiors, considered.</p><span>© {new Date().getFullYear()} SETU Design Solutions</span><a href="#main">Back to top <ArrowUp size={13} aria-hidden="true"/></a></footer>
     <dialog onKeyDown={event => { if (gallery.length > 1 && event.key === 'ArrowRight') { event.preventDefault(); changeImage(1); } if (gallery.length > 1 && event.key === 'ArrowLeft') { event.preventDefault(); changeImage(-1); } }} ref={dialog} className={`project-dialog${dialogClosing ? ' is-closing' : ''}`} onCancel={event => { event.preventDefault(); closeDialog(); }} aria-label={selected?.title || 'Portfolio image'} onClose={() => setSelected(null)} onClick={event => { if (event.target === event.currentTarget) closeDialog(); }}>{selected && <div className="dialog-inner"><button className="dialog-close" onClick={closeDialog} aria-label="Close project"><X/></button><div className="dialog-image"><Image key={gallery[galleryIndex]} src={imagePath(gallery[galleryIndex])} alt={`${selected.title} — image ${galleryIndex + 1} of ${gallery.length}`} fill sizes="90vw" style={{objectFit: 'contain'}}/></div>{gallery.length > 1 && <div className="gallery-controls"><button aria-label="Previous photo" onClick={() => changeImage(-1)}><ChevronLeft size={20}/></button><span aria-live="polite" aria-atomic="true">{galleryIndex + 1} / {gallery.length}</span><button aria-label="Next photo" onClick={() => changeImage(1)}><ChevronRight size={20}/></button></div>}<div className="dialog-caption"><p className="eyebrow">{selected.category}</p><h2>{selected.title}</h2><p>{selected.description}</p></div></div>}</dialog>
   </>;
 }
