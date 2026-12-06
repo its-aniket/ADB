@@ -1,0 +1,74 @@
+.art {
+  --art-gold: var(--gold, #d4a84c);
+  --art-paper: var(--paper, #f6f2ec);
+  --art-wash: var(--line, #e3d9d2);
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art :where(path, rect, circle, ellipse, line, polygon, polyline) {
+  vector-effect: non-scaling-stroke;
+}
+
+.art [pathLength]:not(.reveal) {
+  /* Chromium scales non-scaling strokes and normalized dashes differently.
+     Keep the static strokes solid. Timelines can set inline dash styles. */
+  stroke-dasharray: none;
+}
+
+.fine {
+  stroke-width: 1;
+}
+
+.accent {
+  color: var(--art-gold);
+}
+
+.wash {
+  fill: var(--art-wash);
+  fill-opacity: 0.32;
+}
+
+.paper {
+  fill: var(--art-paper);
+}
+
+.reveal {
+  /* Scale the invisible mask stroke with its normalized dash length. */
+  vector-effect: none;
+}
+
+.progressReveal {
+  stroke-dasharray: 0.86 1.14;
+}
+
+.preview {
+  padding: clamp(1.5rem, 4vw, 3.5rem) 4.5%;
+  background: var(--paper, #f6f2ec);
+  color: var(--maroon, #4b0f12);
+}
+
+.previewDrawing {
+  width: min(100%, 70rem);
+  margin: 0 auto clamp(2rem, 5vw, 4rem);
+}
+
+.previewDrawing:last-child {
+  margin-bottom: 0;
+}
+
+.previewHeading {
+  margin: 0;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line, #e3d9d2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+}

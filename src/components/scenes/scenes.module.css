@@ -1,0 +1,269 @@
+.scene {
+  --scene-length-scale: 1;
+  height: calc(var(--scene-length) * var(--scene-length-scale) * 100svh);
+}
+
+.stage {
+  --p: 0;
+  --in: 1;
+  --scene-depth-scale: 1;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.content {
+  --enter: clamp(0, var(--in, 1), 1);
+  --exit: clamp(0, (var(--p) - 0.96) / 0.04, 1);
+  --enter-eased: calc(var(--enter) * var(--enter) * (3 - 2 * var(--enter)));
+  --exit-eased: calc(var(--exit) * var(--exit) * (3 - 2 * var(--exit)));
+  height: 100%;
+  opacity: calc(0.25 + 0.75 * var(--enter-eased) - 0.28 * var(--exit-eased));
+  scale: calc(0.985 + 0.015 * var(--enter-eased));
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2.5rem);
+  height: 100%;
+  padding: clamp(1.25rem, 4svh, 3rem) 4.5%;
+}
+
+.chapterCopy {
+  --chapter-intro-gap: 1.15rem;
+  --chapter-heading-size: clamp(2rem, min(4vw, 7.4svh), 4.25rem);
+  --chapter-intro-size: clamp(0.875rem, 1.15vw, 1rem);
+  --chapter-intro-leading: 1.65;
+  --chapter-points-gap: 1.35rem;
+  --chapter-point-size: 0.875rem;
+  --chapter-point-leading: 1.5;
+  --chapter-point-padding: 0.5rem;
+  max-width: 38rem;
+}
+
+.chapterCopy h2 {
+  margin: 0.6rem 0 0;
+  font-size: var(--chapter-heading-size);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.chapterIntro {
+  max-width: 52ch;
+  margin: var(--chapter-intro-gap) 0 0;
+  font-size: var(--chapter-intro-size);
+  line-height: var(--chapter-intro-leading);
+}
+
+.chapterPoints {
+  margin-block-start: var(--chapter-points-gap);
+  font-size: var(--chapter-point-size);
+  line-height: var(--chapter-point-leading);
+}
+
+@media (max-height: 860px) {
+  .chapterCopy {
+    --chapter-heading-size: clamp(1.875rem, min(3.9vw, 7svh), 3.875rem);
+    --chapter-intro-gap: 0.85rem;
+    --chapter-intro-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
+    --chapter-intro-leading: 1.55;
+    --chapter-points-gap: 1rem;
+    --chapter-point-size: 0.8125rem;
+    --chapter-point-leading: 1.45;
+    --chapter-point-padding: 0.375rem;
+  }
+}
+
+@media (min-width: 701px) and (max-height: 760px) {
+  .chapterPoints li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (min-width: 701px) and (max-height: 560px) {
+  .chapterCopy {
+    --chapter-heading-size: clamp(1.5rem, min(3.9vw, 6svh), 2.25rem);
+    --chapter-intro-gap: 0.55rem;
+    --chapter-points-gap: 0.65rem;
+    --chapter-point-padding: 0.25rem;
+  }
+}
+
+.label {
+  position: absolute;
+  inset-block-start: clamp(1.25rem, 5svh, 3rem);
+  inset-inline-start: 7%;
+  z-index: 1;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+}
+
+.layer {
+  --layer-y: calc((0.5 - var(--p, 0)) * var(--layer-depth) * var(--scene-depth-scale, 1) * 45svh);
+  transform: translate3d(var(--layer-x), var(--layer-y), 0) scale(var(--layer-scale));
+  will-change: transform;
+}
+
+.fade {
+  opacity: clamp(0, calc((var(--p, 0) - var(--fade-start)) / var(--fade-span)), 1);
+}
+
+.spacer {
+  height: 100svh;
+}
+
+.demo {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.demoFrame {
+  position: relative;
+  display: grid;
+  align-content: center;
+  width: min(86%, 68rem);
+  height: 100%;
+  margin-inline: auto;
+  padding-block: clamp(4rem, 12svh, 8rem);
+}
+
+.demoPanel {
+  position: absolute;
+  inset: 19% 8% 14% 16%;
+  z-index: -1;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 65%, var(--line));
+}
+
+.demoHeading {
+  margin: 0;
+  font-size: clamp(2.25rem, 8vw, 7rem);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.demoSquares {
+  position: absolute;
+  inset-block-start: 27%;
+  inset-inline-end: 0;
+  display: flex;
+  gap: clamp(0.3rem, 1vw, 0.75rem);
+}
+
+.demoSquares span {
+  width: clamp(0.55rem, 1.5vw, 1.25rem);
+  aspect-ratio: 1;
+  background: var(--gold, #d4a84c);
+  border: 1px solid var(--brass);
+}
+
+.demoDrawing {
+  display: block;
+  width: min(100%, 32.5rem);
+  margin-block: 1rem 0.75rem;
+  color: var(--maroon, #4b0f12);
+}
+
+.demoGuide {
+  stroke: var(--line);
+}
+
+.demoLine {
+  stroke-dashoffset: 1;
+}
+
+.demoCaption {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 700px) {
+  .scene {
+    --scene-length-scale: 0.6;
+  }
+
+  .stage {
+    --scene-depth-scale: 0.5;
+  }
+
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: clamp(0.875rem, 2.5svh, 1.5rem);
+    padding-block: clamp(1rem, 3svh, 2rem);
+  }
+
+  .chapterCopy {
+    --chapter-heading-size: clamp(1.75rem, min(9.2vw, 7svh), 2.625rem);
+    --chapter-intro-gap: 0.75rem;
+    --chapter-intro-size: 0.8125rem;
+    --chapter-intro-leading: 1.55;
+    --chapter-points-gap: 0.875rem;
+    --chapter-point-size: 0.75rem;
+    --chapter-point-leading: 1.45;
+    --chapter-point-padding: 0.35rem;
+    max-width: none;
+  }
+
+  .chapterPoints li:nth-child(n + 3) {
+    display: none;
+  }
+
+  .demoPanel {
+    inset-inline: 10% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html):has(.scene) {
+    /* Preserve the site's reduced-motion setting over ScrollTrigger's inline value. */
+    scroll-behavior: auto !important;
+  }
+
+  .scene,
+  .stage {
+    height: auto;
+  }
+
+  .content,
+  .chapter {
+    height: auto;
+  }
+
+  .content {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .stage {
+    --p: 1;
+    --in: 1;
+    --scene-depth-scale: 0;
+    position: relative;
+    overflow: visible;
+  }
+
+  .label {
+    position: static;
+    display: block;
+    padding: 1.25rem 7% 0;
+  }
+
+  .layer {
+    will-change: auto;
+  }
+
+  .fade {
+    opacity: 1;
+  }
+
+  .demoLine {
+    stroke-dashoffset: 0;
+  }
+}

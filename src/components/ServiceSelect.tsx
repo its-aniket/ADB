@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 
-const options = ['Not sure yet', 'Interior design', 'Design review', 'Site quality management', 'Completion & handover'];
+const options = ['Not sure yet', 'Architecture', 'Interior design', 'Project management (PMC)', 'Turnkey execution'];
 
 export default function ServiceSelect({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const [open, setOpen] = useState(false);

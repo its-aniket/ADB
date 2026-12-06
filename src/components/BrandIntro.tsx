@@ -15,7 +15,7 @@ export default function BrandIntro({ onReveal, onComplete }: { onReveal: () => v
     const target = document.querySelector<HTMLElement>('.site-header .setu-logo');
     if (!target || !mark.current || !overlay.current) { setVisible(false); onComplete(); return; }
     const previousOverflow = document.body.style.overflow;
-    const content = Array.from(document.querySelectorAll<HTMLElement>('.site-header, #main, .site-footer'));
+    const content = Array.from(document.querySelectorAll<HTMLElement>('.site-header, #main, footer'));
     const previousInert = content.map(element => element.inert);
     content.forEach(element => { element.inert = true; });
     document.body.style.overflow = 'hidden';
@@ -69,7 +69,7 @@ export default function BrandIntro({ onReveal, onComplete }: { onReveal: () => v
   if (!visible) return null;
   return <><noscript><style>{'.brand-intro{display:none}'}</style></noscript><div className="brand-intro" ref={overlay}>
     <div className="brand-intro-mark" ref={mark}><SetuMark/></div>
-    <p className="brand-intro-tagline" role="status">Thoughtful spaces. Exceptional details.</p>
+    <p className="brand-intro-tagline" role="status">Connecting ideas. Creating possibilities.</p>
     <button className="brand-intro-skip" onClick={() => finish.current()}>Skip intro <span aria-hidden="true">↗</span></button>
   </div></>;
 }

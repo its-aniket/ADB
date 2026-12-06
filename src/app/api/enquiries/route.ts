@@ -3,7 +3,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 
 export const runtime = 'nodejs';
-const services = new Set(['Not sure yet', 'Interior design', 'Design review', 'Site quality management', 'Completion & handover']);
+const services = new Set(['Not sure yet', 'Architecture', 'Interior design', 'Project management (PMC)', 'Turnkey execution']);
 
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');

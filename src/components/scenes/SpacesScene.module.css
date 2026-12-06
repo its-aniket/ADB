@@ -1,0 +1,195 @@
+.scene {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.intro {
+  color: var(--muted);
+}
+
+.points {
+  display: grid;
+  gap: var(--chapter-point-padding);
+  max-width: 51ch;
+  padding: var(--chapter-point-padding) 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.points li {
+  display: grid;
+  grid-template-columns: 5px 1fr;
+  gap: 11px;
+}
+
+.points li::before {
+  width: 4px;
+  height: 4px;
+  margin-top: 0.58em;
+  border-radius: 50%;
+  background: var(--brass);
+  content: '';
+}
+
+.visual {
+  --camera-x: 1.2%;
+  --camera-y: -1%;
+  --camera-zoom: 0.045;
+  --scene-depth-scale: 0.34;
+  width: min(96%, 104svh);
+  justify-self: center;
+  color: var(--maroon);
+  pointer-events: none;
+}
+
+.camera {
+  position: relative;
+  isolation: isolate;
+  transform: translate3d(
+      calc((1 - var(--p)) * var(--camera-x)),
+      calc((1 - var(--p)) * var(--camera-y)),
+      0
+    )
+    scale(calc(1 + (1 - var(--p)) * var(--camera-zoom)));
+}
+
+.drawing {
+  position: relative;
+  z-index: 1;
+  --art-gold: color-mix(in srgb, var(--brass) 70%, var(--gold));
+}
+
+/* The animated dashes use viewBox units, like the plot's mask stroke. */
+.drawing :is([data-sun-path], [data-sun-path] + path, [data-wind] path, [data-callout] path) {
+  vector-effect: none;
+  stroke-width: 1.8;
+}
+
+.trees {
+  position: absolute;
+  inset-inline: 0;
+  mask-image: linear-gradient(#000 86%, transparent);
+}
+
+.trees img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.treesBack {
+  bottom: -12%;
+  opacity: 0.24;
+}
+
+.treesFront {
+  bottom: -18%;
+  z-index: 2;
+  opacity: 0.48;
+}
+
+.callout {
+  position: absolute;
+  z-index: 3;
+  color: var(--maroon);
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.callout::before {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+  content: '';
+}
+
+.callout > span {
+  position: absolute;
+  right: -3px;
+  bottom: 5px;
+  padding: 0 3px;
+  background: var(--paper);
+}
+
+.callout:is([data-spaces-label='access'], [data-spaces-label='west-evening-sun']) > span {
+  right: auto;
+  left: -3px;
+}
+
+.callout[data-spaces-label='west-evening-sun'] > span {
+  bottom: 11px;
+}
+
+.callout:is([data-spaces-label='access'], [data-spaces-label='green-surroundings']) > span {
+  top: 5px;
+  bottom: auto;
+}
+
+@media (max-width: 700px) {
+  .visual {
+    --camera-x: 0.3%;
+    --camera-y: -4%;
+    --camera-zoom: 0.025;
+    --scene-depth-scale: 0.19;
+    width: min(100%, 32rem, 70svh);
+  }
+
+  .drawing :is([data-sun-path], [data-sun-path] + path, [data-wind] path, [data-callout] path) {
+    stroke-width: 3;
+  }
+
+  .callout {
+    letter-spacing: 0.05em;
+  }
+
+  .callout[data-spaces-label='prevailing-wind'] > span {
+    right: clamp(-62px, -15vw, -33px);
+  }
+}
+
+@media (max-width: 700px) and (max-height: 620px) {
+  .points {
+    display: none;
+  }
+}
+
+@media (max-width: 360px), (max-width: 700px) and (max-height: 480px) {
+  .callout[data-spaces-label='west-evening-sun'] > span {
+    bottom: 29px;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 480px) {
+  .visual {
+    --camera-y: 0%;
+    --camera-zoom: 0;
+    width: min(100%, 58svh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual {
+    --scene-depth-scale: 0;
+  }
+}
