@@ -184,18 +184,27 @@ export function buildJourney(track: HTMLElement, stage: HTMLElement, mobile: boo
   swap('[data-flow-chapter="studio"]', studioEnter);
 
   to('[data-flow-hero-copy]', { y: mobile ? -42 : -88, autoAlpha: 0, duration: 5.5 }, 0.5);
+  if (!mobile) to('[data-flow-hero-scrim]', { autoAlpha: 0, duration: 5.5 }, 0.5);
   to(cue, { y: 12, autoAlpha: 0, duration: 4.5 }, 0);
   const spacesPose: gsap.TweenVars = shortDesktop ? {
     x: () => stage.clientWidth - shortArtWidth() * shortArtRight - building.offsetLeft,
     y: () => artTop() - shortArtWidth() * artInset * 9 / 16 - building.offsetTop,
     scale: () => shortArtWidth() / building.offsetWidth,
     '--chapter-art-inset': artInset * 100 + '%',
+    '--art-fade-left': '0%',
     '--art-fade-right': shortArtRight * 100 + '%',
+    '--art-fade-bottom': '100%',
     duration: 6, ease: 'power1.inOut',
   } : {
     x: buildingX,
     y: () => stage.clientHeight * (mobile ? 0.331 : 0.252) - building.offsetTop,
     ...(mobile && { '--art-progress': 1 }),
+    ...(!mobile && {
+      '--chapter-art-inset': '0%',
+      '--art-fade-left': '0%',
+      '--art-fade-right': '100%',
+      '--art-fade-bottom': '100%',
+    }),
     scale: mobile ? 1 : 0.88, duration: 6, ease: 'power1.inOut',
   };
   if (mobile) {
@@ -204,8 +213,15 @@ export function buildJourney(track: HTMLElement, stage: HTMLElement, mobile: boo
     // Resolve the desktop start from CSS again when ScrollTrigger refreshes.
     timeline.fromTo(building, { transform: 'var(--hero-art-transform)' }, spacesPose, 0);
   }
-  to('[data-flow-trees="back"]', { yPercent: -12, opacity: 0.4, duration: 12 }, 0);
-  to('[data-flow-trees="front"]', { yPercent: 15, opacity: 0.56, duration: 12 }, 0);
+  if (mobile) {
+    to('[data-flow-trees="back"]', { yPercent: -12, opacity: 0.4, duration: 12 }, 0);
+    to('[data-flow-trees="front"]', { yPercent: 15, opacity: 0.56, duration: 12 }, 0);
+  } else {
+    to('[data-flow-trees="back"]', { yPercent: -12, duration: 12 }, 0);
+    to('[data-flow-trees="front"]', { yPercent: 15, duration: 12 }, 0);
+    to('[data-flow-trees="back"]', { opacity: 0.4, duration: 6 }, 0);
+    to('[data-flow-trees="front"]', { opacity: 0.56, duration: 6 }, 0);
+  }
   to(rail, { autoAlpha: 1, duration: 1.4 }, chapters.spaces.enter);
 
   to('[data-flow-spaces-art]', { opacity: 1, duration: 2 }, spacesArtEnter);

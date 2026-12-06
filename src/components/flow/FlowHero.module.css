@@ -30,6 +30,10 @@
   pointer-events: none;
 }
 
+.heroScrim {
+  display: none;
+}
+
 .eyebrow {
   font-size: 10px;
   font-weight: 500;
@@ -52,7 +56,7 @@
 .titleLine {
   display: inline-block;
   vertical-align: top;
-  clip-path: inset(-10% -15% -13% -3%);
+  clip-path: inset(-10% -15% -22% -3%);
 }
 
 .titleLine > * {
@@ -77,18 +81,30 @@
 }
 
 @media (width > 700px) {
+  .heroScrim {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(244, 240, 234, 0.52) 0%, rgba(244, 240, 234, 0.2) 28%, rgba(244, 240, 234, 0) 52%),
+      linear-gradient(180deg, rgba(244, 240, 234, 0.92) 0%, rgba(244, 240, 234, 0.75) 30%, rgba(244, 240, 234, 0) 60%);
+  }
+
   .building {
-    --hero-art-width: 101.5vw;
-    /* Start the top fade near the last line's baseline to keep foliage clear of the title. */
-    --hero-art-top: max(
-      calc(var(--stage-height) - var(--hero-art-width) * 9 / 16),
-      calc(var(--hero-copy-top) + 30.5px + var(--hero-title-size) * 1.70)
-    );
-    /* Keep the layout box for the chapter tweens and enlarge only the hero pose. */
+    --hero-art-width: calc(max(100vw, var(--stage-height) * 16 / 9) * 1.05);
+    --hero-art-top: calc((var(--stage-height) - var(--hero-art-width) * 9 / 16) * 0.30);
+    /* Keep the layout box for the chapter tweens and fill the stage in the hero pose. */
     --hero-art-transform: translate(
-      calc(50vw - var(--hero-art-width) + 50%),
+      calc(50vw - var(--hero-art-width) * 0.985 + 50%),
       calc(var(--hero-art-top) - var(--art-top))
     ) scale(calc(var(--hero-art-width) / min(94vw, 143svh)));
+    --art-fade-left: -8%;
+    --art-fade-right: 112%;
+    --art-fade-bottom: 120%;
+    --chapter-art-inset: -16%;
+    z-index: 0;
     transform: var(--hero-art-transform);
   }
 }
@@ -149,6 +165,22 @@
   --tree-offset: -1%;
   bottom: -1%;
   opacity: 0.78;
+}
+
+@media (width > 700px) {
+  .exterior {
+    --fade-right: var(--art-fade-right);
+    --left-fade: transparent var(--art-fade-left, 0%), black calc(var(--art-fade-left, 0%) + 8%);
+    --top-mask: linear-gradient(to bottom,
+      transparent var(--chapter-art-inset, 0%),
+      black max(calc(var(--chapter-art-inset, 0%) + 9%), min(14%, calc(var(--chapter-art-inset, 0%) + 14%))),
+      black calc(var(--art-fade-bottom, 100%) - 17%), transparent var(--art-fade-bottom, 100%));
+  }
+
+  .treesBack,
+  .treesFront {
+    opacity: 0;
+  }
 }
 
 .buildingLines {
@@ -676,7 +708,7 @@
   }
 
   .track[data-ready='false'] .titleLine > * {
-    transform: translateY(116%);
+    transform: translateY(130%);
   }
 
   .track[data-ready='true'] .titleLine > * {
@@ -701,13 +733,24 @@
 }
 
 @keyframes title-rise {
-  from { transform: translateY(116%); }
+  from { transform: translateY(130%); }
   to { transform: translateY(0); }
 }
 
 @keyframes artwork-rise {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (width > 700px) and (prefers-reduced-motion: no-preference) {
+  .track[data-ready='true'] .building > .buildingEntrance {
+    animation-name: hero-art-enter;
+  }
+}
+
+@keyframes hero-art-enter {
+  from { opacity: 0; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 @media (width > 700px) and (540px <= height < 760px) {
@@ -727,10 +770,6 @@
   [data-flow-building-header] .intro {
     margin-top: 8px;
     line-height: 1.4;
-  }
-
-  .building {
-    --chapter-art-inset: -100%;
   }
 
   .buildingEntrance {

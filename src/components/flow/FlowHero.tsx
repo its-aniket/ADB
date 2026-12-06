@@ -139,6 +139,8 @@ export default function FlowHero({ ready }: { ready: boolean }) {
           </h1>
         </div>
 
+        <div className={styles.heroScrim} data-flow-hero-scrim aria-hidden="true" />
+
         <div className={styles.building} data-flow-building>
           <div className={styles.buildingEntrance}>
             <div className={styles.trees + ' ' + styles.treesBack} data-flow-trees="back">
