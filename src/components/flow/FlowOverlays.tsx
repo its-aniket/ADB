@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { Check } from 'lucide-react';
 import type { SceneContent } from '@/constants/scenes';
 import styles from './FlowHero.module.css';
@@ -74,7 +73,8 @@ function SpaceAnnotations({ scene }: { scene: SceneContent }) {
 }
 
 function ServiceDrawing() {
-  const fireMask = useId();
+  // Fixed id: there is one drawing per page, and useId differed between server and client.
+  const fireMask = 'flow-fire-mask';
   return (
     <>
       <svg className={styles.serviceLines} data-flow-services viewBox="0 0 2400 1350"

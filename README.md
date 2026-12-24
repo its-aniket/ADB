@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SETU Design Concepts
 
-## Getting Started
+Marketing website for SETU Design Concepts — an architecture, interior design, and project management consultancy (PMC) practice. Built with Next.js (App Router) and TypeScript.
 
-First, run the development server:
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+See [`.env.example`](.env.example) for a template.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Description | Default / Example |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical public site URL without a trailing slash | `https://setudesignconcepts.com` |
+| `RESEND_API_KEY` | Resend API key for sending enquiry emails (secret; set in Vercel) | — |
+| `ENQUIRY_TO_EMAIL` | Recipient address(es) where enquiries arrive (comma-separated allowed) | — |
+| `ENQUIRY_FROM_EMAIL` | Sender address for enquiry emails (domain must be verified in Resend) | `"SETU Website <enquiries@setudesignconcepts.com>"` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Enquiries
 
-## Deploy on Vercel
+Enquiries are emailed through Resend in production. Without the Resend and enquiry email environment variables configured, local development saves submissions to `.data/enquiries.jsonl` and production returns an error.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hosted on Vercel, which deploys `main` automatically. The domain is `setudesignconcepts.com` with `www` redirecting to it.

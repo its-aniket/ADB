@@ -38,7 +38,7 @@ export default function EnquiryForm() {
         <div className="enquiry-trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
         <div className="enquiry-submit"><p>By sending this form, you agree to be contacted about your enquiry.</p><button type="submit">{status === 'sending' ? 'Sending…' : 'Send enquiry'}<ArrowUpRight size={19} aria-hidden="true"/></button></div>
       </fieldset>
-      <div className="enquiry-feedback" aria-live="polite" aria-atomic="true">{status === 'success' && <p className="enquiry-success"><Check size={18} aria-hidden="true"/>Thank you. Your enquiry has been received.</p>}{status === 'error' && <p role="alert">We couldn’t save your enquiry. Your details are still here—please try again or call us.</p>}</div>
+      <div className="enquiry-feedback" aria-live="polite" aria-atomic="true">{status === 'success' && <p className="enquiry-success"><Check size={18} aria-hidden="true"/>Thank you. Your enquiry has been received.</p>}{status === 'error' && <p role="alert">We couldn’t send your enquiry. Your details are still here. Please try again, or call us on <a href="tel:+919823131050">+91 98231 31050</a>.</p>}</div>
     </form>
   </div>;
 }

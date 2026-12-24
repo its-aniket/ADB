@@ -53,6 +53,8 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 @media(prefers-reduced-motion:reduce){.hero-service>svg path{opacity:1!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}}
 .hero-service h3{font-size:11px;font-weight:500;line-height:1.5;letter-spacing:.17em;text-transform:uppercase}
 .hero-service abbr{text-decoration:none}
+.hero-service h3 a:hover,.hero-service h3 a:focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.hero-services-intro{max-width:76ch;margin:16px 0 24px;color:var(--muted);font-size:13px;line-height:1.75}
 .hero-service ul{display:flex;flex-wrap:wrap;justify-content:center;row-gap:5px;list-style:none;padding:0;margin:8px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:11px;line-height:1.6;color:var(--muted)}
 .hero-service li+li:before{content:'|';display:inline-block;padding:0 10px;color:#a89c9e}
 @media(max-width:900px){.hero-service{padding-right:10px;padding-left:10px}.hero-service li+li:before{padding:0 6px}.hero-service ul{font-size:10px}}
@@ -189,3 +191,41 @@ html{scroll-padding-top:0}
 .vw-credit a{display:flex;align-items:flex-end;gap:8px;color:var(--muted);font-weight:500;white-space:nowrap;transition:color .2s}
 .vw-credit img{opacity:.6;transition:opacity .2s}
 .vw-credit a:hover{color:var(--ink)}.vw-credit a:hover img{opacity:1}
+/* Active page link in shared header navigation. */
+.navigation>a[aria-current=page]{color:var(--brass)}
+.navigation>a.nav-contact[aria-current=page]{border-color:var(--brass)}
+.navigation>a.nav-contact[aria-current=page]:hover{color:var(--paper)}
+/* Page-level h1 headings styled visually like their corresponding h2 sections. */
+h1.heading-h2{margin:0;font-size:clamp(35px,4.1vw,64px);font-weight:400;line-height:1.1;letter-spacing:-.055em}
+h1.heading-h2 em{color:inherit;letter-spacing:-.045em}
+.contact h1.heading-h2{font-size:clamp(60px,8vw,125px);letter-spacing:-.065em}
+.hero-services h1.heading-h2{font-size:11px;font-weight:500;line-height:1.5;letter-spacing:.19em;text-transform:uppercase}
+.hero-services h1.heading-h2:after{content:'';display:block;width:32px;height:2px;margin-top:10px;background:var(--brass)}
+@media(prefers-reduced-motion:no-preference){
+  .hero-services h1.heading-h2:after{transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,1,.36,1) .2s}
+  .hero-services[data-lines-visible=true] h1.heading-h2:after{transform:scaleX(1)}
+}
+/* About us intro layout and CTA link spacing. */
+.about-studio{padding:clamp(44px,6vw,88px) 4.5%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:5vw;border-bottom:1px solid var(--line)}
+.about-studio-copy h1.heading-h2{margin:13px 0 21px;font-size:clamp(29px,4vw,63px);line-height:1.06;text-wrap:balance}
+.about-studio-copy em{white-space:nowrap}
+.about-studio-body{max-width:52ch;margin-bottom:13px;color:var(--muted);font-size:14px;line-height:1.65}
+.about-studio-copy .text-link{margin-top:8px}
+.about-studio-image{position:relative;width:100%;aspect-ratio:1.1;overflow:hidden;border-radius:2px;background:#eae0d7}
+.about-studio-image img{object-fit:cover;object-position:44% center}
+.hero-services-more{margin-top:26px;display:flex;justify-content:center}
+.contact-cta-link{margin-top:32px}
+@media(min-width:1600px){.about-studio{padding-left:max(4.5%,calc((100vw - 1550px)/2));padding-right:max(4.5%,calc((100vw - 1550px)/2))}}
+@media(max-width:700px){
+  h1.heading-h2{margin:0;font-size:clamp(35px,4.1vw,64px);line-height:1.1}
+  .contact h1.heading-h2{font-size:clamp(46px,11vw,70px)}
+  .hero-services h1.heading-h2{font-size:11px;line-height:1.5}
+  .about-studio{padding:38px 6% 58px;grid-template-columns:minmax(0,1fr);gap:28px}
+  .about-studio-copy h1.heading-h2{margin:9px 0 15px;font-size:clamp(31px,8.55vw,48px);text-wrap:wrap}
+  .about-studio-body{margin-bottom:10px;font-size:13px;line-height:1.55}
+  .about-studio-copy .text-link{margin-top:4px}
+  .about-studio-image{order:-1;aspect-ratio:1.25}
+  .hero-services-more{margin-top:22px}
+  .contact-cta-link{margin-top:26px}
+}
+@media(max-width:350px){.about-studio-copy em{white-space:normal}}

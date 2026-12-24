@@ -1,0 +1,38 @@
+import Image from 'next/image';
+
+const clients = [
+  { name: 'BNY Software', logo: 'bny.svg' },
+  { name: 'WNS Global', logo: 'wns.svg' },
+  { name: 'L&T Mindtree · now LTM', logo: 'ltm.svg' },
+  { name: 'HNIMR · Management & Research', logo: 'hnimr.png' },
+  { name: 'BNCA', logo: 'bnca.png' },
+  { name: 'Concentric AI', logo: 'concentric-ai.png' },
+  { name: 'WIPRO PARI', logo: 'wipro-pari.png' },
+];
+
+export default function ClientsSection() {
+  return (
+    <section className="clients section-wrap" aria-labelledby="clients-title">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">OUR CLIENTS</p>
+          <h2 id="clients-title">In good <em>company.</em></h2>
+        </div>
+        <p>Commercial experience across workplaces,<br />education and industry.</p>
+      </div>
+      <div className="client-grid">
+        {clients.map(client => (
+          <div className={`client-name${client.logo ? ' has-logo' : ''}`} key={client.name}>
+            {client.logo && (
+              <div className="client-logo">
+                <Image src={`/images/clients/${client.logo}`} alt={`${client.name} logo`} width={180} height={70} unoptimized />
+              </div>
+            )}
+            <span>{client.name}</span>
+          </div>
+        ))}
+      </div>
+      <p className="client-note">Further project details are available on request, subject to confidentiality.</p>
+    </section>
+  );
+}

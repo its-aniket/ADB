@@ -1,18 +1,23 @@
 import type { Metadata } from 'next';
 import { Geist } from 'next/font/google';
+import { siteName, siteUrl } from '@/constants/site';
+import JsonLd from '@/components/JsonLd';
+import { siteGraph } from '@/lib/structuredData';
 import './globals.css';
+
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
-const title = 'SETU Design Concepts — Architecture, Interiors, PMC';
-const description = 'Architecture, interior design and project management consultancy. Spaces, design and coordination, from the first idea to the final execution.';
+const title = 'SETU Design Concepts | Architecture, Interior Design & PMC';
+const description =
+  'SETU Design Concepts is an architecture, interior design and project management consultancy in India. One accountable team, from site analysis to handover.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3001'),
+  metadataBase: new URL(siteUrl),
   title,
   description,
   openGraph: {
     title,
     description,
-    siteName: 'SETU Design Concepts',
+    siteName,
     type: 'website',
     locale: 'en_IN',
   },
@@ -22,7 +27,15 @@ export const metadata: Metadata = {
     description,
   },
 };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={geist.variable}>{children}</body></html>;
+  return (
+    <html lang="en">
+      <body className={geist.variable}>
+        {children}
+        <JsonLd data={siteGraph()} />
+      </body>
+    </html>
+  );
 }
 

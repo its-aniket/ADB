@@ -7,12 +7,25 @@ export type Service = {
   points: ServicePoint[];
 };
 
+export type ServiceGroupId = 'architecture' | 'interiors' | 'coordination' | 'pmc';
+
 export type ServiceGroup = {
-  id: 'architecture' | 'interiors' | 'coordination' | 'pmc';
+  id: ServiceGroupId;
   letter: 'A' | 'B' | 'C' | 'D';
   title: string;
   shortTitle: string;
+  intro: string;
+  deliverables: string[];
+  image: string;
+  imageAlt: string;
   services: Service[];
+};
+
+export type ProcessStage = {
+  number: string;
+  title: string;
+  text: string;
+  services: string[];
 };
 
 export const servicesIntro: string =
@@ -47,6 +60,17 @@ export const serviceGroups: ServiceGroup[] = [
     letter: 'A',
     title: 'Architecture',
     shortTitle: 'Architecture',
+    intro:
+      'Buildings shaped by their site, climate and the people who use them, from the first feasibility study to a complete set of good-for-construction drawings.',
+    deliverables: [
+      'Feasibility report',
+      'Concept presentation and 3D views',
+      'Submission drawings for approval',
+      'Architectural GFC drawing set',
+      'Façade and landscape drawings',
+    ],
+    image: '/images/services/architecture.webp',
+    imageAlt: 'Pencil and watercolour sketch of a terraced building with its site and sun path',
     services: [
       {
         number: '01',
@@ -163,6 +187,17 @@ export const serviceGroups: ServiceGroup[] = [
     letter: 'B',
     title: 'Interior design',
     shortTitle: 'Interiors',
+    intro:
+      'Workplaces and interiors planned around how people work, documented in full detail, and delivered turnkey when you want one contract from design to handover.',
+    deliverables: [
+      'Space plan and 3D visualisation',
+      'Interior GFC drawings and ceiling plans',
+      'Material, finish and FF&E selection',
+      'BOQ and tender documents',
+      'Turnkey fit-out and handover',
+    ],
+    image: '/images/services/interiors.webp',
+    imageAlt: 'Watercolour drawing of a warm office lounge with timber, arches and upholstered seating',
     services: [
       {
         number: '05',
@@ -283,6 +318,17 @@ export const serviceGroups: ServiceGroup[] = [
     letter: 'C',
     title: 'MEP and multi-discipline coordination',
     shortTitle: 'Coordination',
+    intro:
+      'Architecture, structure and every building service checked together, so clashes are solved on the drawing board, not on site.',
+    deliverables: [
+      'Combined services drawings (CSD)',
+      'Clash detection and RFI log',
+      'Responsibility matrix',
+      'Coordinated HVAC, electrical and ELV layouts',
+      'Coordinated plumbing, fire and waterproofing',
+    ],
+    image: '/images/services/coordination.webp',
+    imageAlt: 'Isometric drawing of a ceiling void with ducts, cable trays, pipes and sprinkler lines neatly routed',
     services: [
       {
         number: '09',
@@ -353,6 +399,17 @@ export const serviceGroups: ServiceGroup[] = [
     letter: 'D',
     title: 'Project management consultancy (PMC)',
     shortTitle: 'PMC',
+    intro:
+      'One accountable team managing time, cost, quality and safety on site, through testing and commissioning to a clean handover.',
+    deliverables: [
+      'Project execution plan and baseline schedule',
+      'Budget control and bill certification',
+      'QA/QC inspections and safety audits',
+      'Daily, weekly and monthly progress reports',
+      'Testing, commissioning and handover documents',
+    ],
+    image: '/images/services/pmc.webp',
+    imageAlt: 'Watercolour drawing of a building under construction with the site team reviewing drawings',
     services: [
       {
         number: '11',
@@ -554,3 +611,12 @@ export const whySetu: {
     },
   ],
 };
+
+export const processStages: { number: string; title: string; text: string; services: string[] }[] = [
+  { number: '01', title: 'Understand', text: 'Brief, site survey, climate study and feasibility.', services: ['01', '05'] },
+  { number: '02', title: 'Concept', text: 'Zoning, massing, space planning and 3D views.', services: ['02', '05'] },
+  { number: '03', title: 'Develop and approve', text: 'Design development, consultant inputs and statutory approvals.', services: ['03'] },
+  { number: '04', title: 'Document and coordinate', text: 'GFC drawings, interior details and clash-free services drawings.', services: ['04', '06', '09', '10'] },
+  { number: '05', title: 'Tender and build', text: 'BOQ and tendering, then planned, supervised and safe execution.', services: ['07', '08', '11', '12', '13', '14', '15'] },
+  { number: '06', title: 'Test and hand over', text: 'Testing, commissioning, snagging and handover documents.', services: ['16'] },
+];

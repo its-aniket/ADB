@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { ArrowDown, ArrowUpRight, Check } from 'lucide-react';
 import { gsap } from 'gsap';
@@ -92,7 +93,7 @@ function StudioCopy({ animated = false }: { animated?: boolean }) {
       </h2>
       <p className={styles.studioBody}>SETU Design Concepts brings architecture, interior design and project management consultancy together in one studio. Every design begins with the site, its climate, daylight and the people who use it.</p>
       <p className={styles.studioBody}>From the first idea and site study to coordinated drawings, tendering and quality checks, one accountable team carries the project through execution, testing and commissioning to final handover.</p>
-      <a href="#contact" className="text-link">Meet your project partners <ArrowUpRight size={18} aria-hidden="true" /></a>
+      <Link href="/contact-us" className="text-link">Meet your project partners <ArrowUpRight size={18} aria-hidden="true" /></Link>
     </div>
   );
 }

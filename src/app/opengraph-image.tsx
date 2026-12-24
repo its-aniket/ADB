@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
+import sharp from 'sharp';
 
 export const runtime = 'nodejs';
 
@@ -12,7 +13,7 @@ export const size = {
   height: 630,
 };
 
-export const contentType = 'image/png';
+export const contentType = 'image/jpeg';
 
 export default async function Image() {
   const renderBuffer = await readFile(
@@ -20,7 +21,7 @@ export default async function Image() {
   );
   const renderSrc = `data:image/png;base64,${renderBuffer.toString('base64')}`;
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     (
       <div
         style={{
@@ -178,4 +179,15 @@ export default async function Image() {
       ...size,
     }
   );
+
+  const jpeg = await sharp(Buffer.from(await image.arrayBuffer()))
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+
+  return new Response(new Uint8Array(jpeg), {
+    headers: {
+      'Content-Type': contentType,
+      'Cache-Control': 'public, max-age=86400, s-maxage=604800',
+    },
+  });
 }

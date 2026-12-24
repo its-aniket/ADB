@@ -1,2 +1,2 @@
 import { redirect } from 'next/navigation';
-export default function Page() { redirect('/#studio'); }
+export default function Page() { redirect('/about-us'); }
