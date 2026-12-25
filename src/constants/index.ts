@@ -32,8 +32,6 @@ export const navlinks = [
     ],
   },
   { href: "/about_us", text: "about us" },
-
-  //{href:"/contactus" ,text:"contact us"}
 ];
 
 export const banners = [

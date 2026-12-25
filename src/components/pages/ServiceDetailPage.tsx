@@ -2,11 +2,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { serviceFaqs } from '@/constants/faqs';
+import { serviceArt } from '@/constants/serviceArt';
 import { servicePath, type ServicePage } from '@/constants/servicePages';
 import { serviceGroups, type ServiceGroup } from '@/constants/services';
+import EnquireButton from '../EnquireButton';
 import SiteHeader from '../SiteHeader';
 import SiteFooter from '../SiteFooter';
-import ContactSection from '../sections/ContactSection';
 import FaqSection from '../sections/FaqSection';
 import styles from './ServiceDetailPage.module.css';
 
@@ -34,9 +35,14 @@ export default function ServiceDetailPage({ page, group }: ServiceDetailPageProp
               {page.heading}<br /><em>{page.headingAccent}</em>
             </h1>
             <p className={styles.intro}>{group.intro}</p>
+            <EnquireButton
+              service={page.navLabel}
+              label={page.enquireLabel}
+              className={styles.enquire}
+            />
           </div>
           <div className={styles.image}>
-            <Image src={group.image} alt={group.imageAlt} fill priority sizes="(max-width: 700px) 88vw, 48vw" />
+            <Image src={`/images/services/${group.id}-paper.webp`} alt={group.imageAlt} fill priority sizes="(max-width: 700px) 88vw, 48vw" />
           </div>
           <div className={styles.deliverables}>
             <h2>What you receive</h2>
@@ -51,23 +57,36 @@ export default function ServiceDetailPage({ page, group }: ServiceDetailPageProp
             <h2 id="included-heading">What’s <em>included</em></h2>
           </div>
           <div className={styles.services}>
-            {group.services.map(item => (
-              <article key={item.number} id={`service-${item.number}`} className={styles.service}>
-                <div>
-                  <span className="eyebrow">{item.number}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
-                </div>
-                <dl className={styles.points}>
-                  {item.points.map(point => (
-                    <div key={point.label}>
-                      <dt>{point.label}</dt>
-                      <dd>{point.text}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
-            ))}
+            {group.services.map(item => {
+              const art = serviceArt[item.number];
+              return (
+                <article key={item.number} id={`service-${item.number}`} className={styles.service}>
+                  <div>
+                    <span className="eyebrow">{item.number}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                    {art && (
+                      <Image
+                        src={art.src}
+                        alt={art.alt}
+                        width={art.width}
+                        height={art.height}
+                        sizes="(max-width: 700px) 92vw, 40vw"
+                        className={styles.serviceArt}
+                      />
+                    )}
+                  </div>
+                  <dl className={styles.points}>
+                    {item.points.map(point => (
+                      <div key={point.label}>
+                        <dt>{point.label}</dt>
+                        <dd>{point.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -87,7 +106,6 @@ export default function ServiceDetailPage({ page, group }: ServiceDetailPageProp
             ))}
           </ul>
         </section>
-        <ContactSection showForm={false} />
       </main>
       <SiteFooter />
     </>

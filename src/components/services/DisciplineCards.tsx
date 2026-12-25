@@ -1,21 +1,12 @@
-'use client';
-
-import type { MouseEvent } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { serviceGroups, type ServiceGroupId } from '@/constants/services';
+import { serviceGroups } from '@/constants/services';
+import { servicePages, servicePath } from '@/constants/servicePages';
+import EnquireButton from '../EnquireButton';
 import styles from './services.module.css';
 
-type DisciplineCardsProps = {
-  onSelectDiscipline: (groupId: ServiceGroupId, moveFocus?: boolean) => void;
-};
-
-export default function DisciplineCards({ onSelectDiscipline }: DisciplineCardsProps) {
-  const handleCardClick = (event: MouseEvent<HTMLAnchorElement>, groupId: ServiceGroupId) => {
-    event.preventDefault();
-    onSelectDiscipline(groupId, event.detail === 0);
-  };
-
+export default function DisciplineCards() {
   return (
     <section className={`section-wrap ${styles.disciplinesSection}`} aria-labelledby="disciplines-title">
       <div className="section-heading">
@@ -33,32 +24,40 @@ export default function DisciplineCards({ onSelectDiscipline }: DisciplineCardsP
       <div className={styles.disciplinesGrid}>
         {serviceGroups.map(group => {
           const countLabel = `${String(group.services.length).padStart(2, '0')} services`;
+          const page = servicePages.find(entry => entry.groupId === group.id);
           return (
-            <a
-              key={group.id}
-              href={`#${group.id}`}
-              className={styles.disciplineCard}
-              onClick={event => handleCardClick(event, group.id)}
-            >
-              <div className={styles.imageFrame4x3}>
-                <Image
-                  src={group.image}
-                  alt={group.imageAlt}
-                  fill
-                  sizes="(max-width: 700px) 88vw, (max-width: 1099px) 44vw, 22vw"
-                  className={styles.coverImage}
-                />
-              </div>
-              <div className={styles.disciplineBody}>
-                <span className={styles.disciplineLetter}>{group.letter}</span>
-                <h3 className={styles.disciplineTitle}>{group.title}</h3>
-                <p className={styles.disciplineIntro}>{group.intro}</p>
-                <div className={styles.disciplineFooter}>
-                  <span>{countLabel}</span>
-                  <ArrowUpRight size={17} aria-hidden="true" />
+            <article key={group.id} className={styles.disciplineCard}>
+              <Link
+                href={servicePath(group.id)}
+                className={styles.disciplineLink}
+              >
+                <div className={styles.imageFrame4x3}>
+                  <Image
+                    src={group.image}
+                    alt={group.imageAlt}
+                    fill
+                    sizes="(max-width: 700px) 88vw, (max-width: 1099px) 44vw, 22vw"
+                    className={styles.coverImage}
+                  />
                 </div>
-              </div>
-            </a>
+                <div className={styles.disciplineBody}>
+                  <span className={styles.disciplineLetter}>{group.letter}</span>
+                  <h3 className={styles.disciplineTitle}>{group.title}</h3>
+                  <p className={styles.disciplineIntro}>{group.intro}</p>
+                  <div className={styles.disciplineFooter}>
+                    <span>{countLabel}</span>
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </div>
+                </div>
+              </Link>
+              {page && (
+                <EnquireButton
+                  service={page.navLabel}
+                  label={page.enquireLabel}
+                  className={styles.disciplineEnquire}
+                />
+              )}
+            </article>
           );
         })}
       </div>

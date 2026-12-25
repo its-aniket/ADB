@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist } from 'next/font/google';
 import { siteName, siteUrl } from '@/constants/site';
+import ContactDrawer from '@/components/ContactDrawer';
 import JsonLd from '@/components/JsonLd';
 import { siteGraph } from '@/lib/structuredData';
 import './globals.css';
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className={geist.variable}>
         {children}
+        <ContactDrawer />
         <JsonLd data={siteGraph()} />
       </body>
     </html>

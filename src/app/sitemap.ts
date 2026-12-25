@@ -8,6 +8,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/about-us` },
     { url: `${siteUrl}/services` },
     ...servicePages.map((page) => ({ url: `${siteUrl}${servicePath(page.groupId)}` })),
-    { url: `${siteUrl}/contact-us` },
   ];
 }

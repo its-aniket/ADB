@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import SiteHeader from '../SiteHeader';
 import SiteFooter from '../SiteFooter';
@@ -28,16 +27,16 @@ export default function AboutPage() {
             <p className="about-studio-body">
               From the first idea and site study to coordinated drawings, tendering and quality checks, one accountable team carries the project through execution, testing and commissioning to final handover.
             </p>
-            <Link href="/contact-us" className="text-link">
+            <a href="#team" className="text-link">
               Meet your project partners <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
+            </a>
           </div>
           <div className="about-studio-image">
             <Image
-              src="/scenes/office-photo.webp"
+              src="/scenes/cafe-photo.webp"
               fill
               sizes="(max-width: 700px) 100vw, 48vw"
-              alt="Completed office lounge with illuminated arches, yellow sofas and a timber floor"
+              alt="Completed workplace cafe with yellow booth seating, blue chairs, woven pendant lamps and patterned floor tiles"
               priority
             />
           </div>

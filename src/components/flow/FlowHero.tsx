@@ -18,8 +18,8 @@ const images = {
   'building-sketch': 'Pencil and watercolour sketch of a curved building with planted terraces',
   'building-render': 'Colour rendering of the same building with curved balconies and glazed floors',
   'building-lines': 'Line drawing of the curved building showing its structure and glazing',
-  'office-sketch': 'Pencil sketch of an office lounge with arched niches and seating',
-  'office-photo': 'Completed office lounge with illuminated arches, yellow sofas and a timber floor',
+  'cafe-sketch': 'Pencil sketch of a workplace cafe with booth seating and woven pendant lamps',
+  'cafe-photo': 'Completed workplace cafe with yellow booth seating, blue chairs, woven pendant lamps and patterned floor tiles',
 };
 
 const buildingSizes = '(max-width: 700px) 128vw, 94vw';
@@ -93,7 +93,7 @@ function StudioCopy({ animated = false }: { animated?: boolean }) {
       </h2>
       <p className={styles.studioBody}>SETU Design Concepts brings architecture, interior design and project management consultancy together in one studio. Every design begins with the site, its climate, daylight and the people who use it.</p>
       <p className={styles.studioBody}>From the first idea and site study to coordinated drawings, tendering and quality checks, one accountable team carries the project through execution, testing and commissioning to final handover.</p>
-      <Link href="/contact-us" className="text-link">Meet your project partners <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      <Link href="/about-us#team" className="text-link">Meet your project partners <ArrowUpRight size={18} aria-hidden="true" /></Link>
     </div>
   );
 }
@@ -127,7 +127,7 @@ export default function FlowHero({ ready }: { ready: boolean }) {
   }, [ready]);
 
   return (
-    <div className={styles.track} ref={track} data-ready={ready}>
+    <div className={styles.track} ref={track} data-ready={ready} data-flow-track>
       <section className={styles.stage} ref={stage} aria-labelledby="hero-title">
         <div className={styles.heroCopy} data-flow-hero-copy>
           <p className={styles.eyebrow}><span className="status-dot" />SPACES. DESIGN. COORDINATION.</p>
@@ -164,9 +164,9 @@ export default function FlowHero({ ready }: { ready: boolean }) {
         </div>
 
         <div className={styles.office} data-flow-office>
-          <Image src="/scenes/office-sketch.webp" fill sizes={officeSizes} alt={images['office-sketch']} loading="eager" />
+          <Image src="/scenes/cafe-sketch.webp" fill sizes={officeSizes} alt={images['cafe-sketch']} loading="eager" />
           <div className={styles.wipeImage} data-flow-photo>
-            <Image src="/scenes/office-photo.webp" fill sizes={officeSizes} alt={images['office-photo']} loading="eager" />
+            <Image src="/scenes/cafe-photo.webp" fill sizes={officeSizes} alt={images['cafe-photo']} loading="eager" />
           </div>
           <div className={styles.wipe} data-flow-office-wipe aria-hidden="true" />
         </div>
@@ -226,7 +226,7 @@ export default function FlowHero({ ready }: { ready: boolean }) {
         <section className={styles.staticStudio} aria-labelledby="flow-static-studio-heading">
           <StudioCopy />
           <div className={styles.staticStudioImage}>
-            <Image src="/scenes/office-photo.webp" fill sizes={officeSizes} alt={images['office-photo']} />
+            <Image src="/scenes/cafe-photo.webp" fill sizes={officeSizes} alt={images['cafe-photo']} />
           </div>
         </section>
       </div>

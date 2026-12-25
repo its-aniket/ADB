@@ -26,9 +26,6 @@ export default function NotFound() {
             <Link href="/" className="text-link">
               Back to home <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-            <Link href="/contact-us" className="text-link">
-              Contact us <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
           </div>
         </section>
       </main>

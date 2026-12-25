@@ -10,7 +10,7 @@ export function useScrollReveal(enabled: boolean = true, refreshKey?: unknown) {
   useEffect(() => {
     if (!enabled || reduceMotion || !('IntersectionObserver' in window)) return;
     const elements = document.querySelectorAll<HTMLElement>(
-      '.section-heading > *, .team h2, .team-intro, .team-grid h3, .team-grid p, .contact-heading > *, .quality-note > *, .client-note, .enquiry-intro > *, .contact-bottom > p',
+      '.section-heading > *, .team h2, .team-intro, .team-grid h3, .team-grid p, .quality-note > *, .client-note',
     );
     const observer = new IntersectionObserver(
       entries => {
@@ -40,7 +40,7 @@ export function useScrollReveal(enabled: boolean = true, refreshKey?: unknown) {
 
   useEffect(() => {
     if (!enabled || reduceMotion || !('IntersectionObserver' in window)) return;
-    const lines = document.querySelectorAll<HTMLElement>('.filters, .team-grid > div, .contact-bottom, .enquiry-layout, .text-link');
+    const lines = document.querySelectorAll<HTMLElement>('.filters, .team-grid > div, .text-link');
     const media = document.querySelectorAll<HTMLElement>('.work-image, .team-portrait, .client-logo');
     const observer = new IntersectionObserver(
       entries => {

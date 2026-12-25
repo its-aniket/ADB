@@ -1,13 +1,8 @@
-'use client';
-
-import type { MouseEvent } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import {
-  serviceGroups,
-  servicesIntro,
-  type ServiceGroupId,
-} from '@/constants/services';
+import { servicePath } from '@/constants/servicePages';
+import { serviceGroups, servicesIntro } from '@/constants/services';
 import styles from './services.module.css';
 
 const heroFacts = [
@@ -17,24 +12,40 @@ const heroFacts = [
   { value: 'A to Z', label: 'Concept to handover' },
 ] as const;
 
-type ServicesHeroProps = {
-  onSelectDiscipline: (groupId: ServiceGroupId, moveFocus?: boolean) => void;
-};
-
-export default function ServicesHero({ onSelectDiscipline }: ServicesHeroProps) {
-  const handleJump = (event: MouseEvent<HTMLAnchorElement>, groupId: ServiceGroupId) => {
-    event.preventDefault();
-    onSelectDiscipline(groupId, event.detail === 0);
-  };
-
+export default function ServicesHero() {
   return (
     <section className={`section-wrap ${styles.heroSection}`} aria-labelledby="services-hero-title">
-      <p className="eyebrow">OUR EXPERTISE</p>
-      <h1 id="services-hero-title" className={styles.heroTitle}>
-        Your vision.<br />
-        <em>Our attention.</em>
-      </h1>
-      <p className={styles.heroIntro}>{servicesIntro}</p>
+      <div className={styles.heroStage}>
+        <h1 id="services-hero-title" className={styles.heroTitle}>
+          Your vision.<br />
+          <em>Our attention.</em>
+        </h1>
+        <p className={styles.heroIntro}>{servicesIntro}</p>
+
+        <nav className={styles.jumpNav} aria-label="Service pages">
+          {serviceGroups.map(group => (
+            <Link
+              key={group.id}
+              href={servicePath(group.id)}
+              className={styles.jumpLink}
+            >
+              <span className={styles.jumpLetter}>{group.letter}</span>
+              <span className={styles.jumpTitle}>{group.shortTitle}</span>
+              <ArrowUpRight size={15} className={styles.jumpArrow} aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+
+        <Image
+          src="/images/services/services-hero-paper.webp"
+          alt="Pencil and watercolour drawing of a building moving from first sketch to finished, occupied space"
+          width={1800}
+          height={1013}
+          priority
+          sizes="(max-width: 700px) 135vw, (max-width: 1200px) 100vw, clamp(62vw, calc((100svh - 230px) * 1.777), 78vw)"
+          className={styles.heroImage}
+        />
+      </div>
 
       <ul className={styles.factsRow}>
         {heroFacts.map(fact => (
@@ -44,32 +55,6 @@ export default function ServicesHero({ onSelectDiscipline }: ServicesHeroProps) 
           </li>
         ))}
       </ul>
-
-      <nav className={styles.jumpNav} aria-label="Jump to discipline">
-        {serviceGroups.map(group => (
-          <a
-            key={group.id}
-            href={`#${group.id}`}
-            className={styles.jumpLink}
-            onClick={event => handleJump(event, group.id)}
-          >
-            <span className={styles.jumpLetter}>{group.letter}</span>
-            <span className={styles.jumpTitle}>{group.shortTitle}</span>
-            <ArrowUpRight size={15} className={styles.jumpArrow} aria-hidden="true" />
-          </a>
-        ))}
-      </nav>
-
-      <div className={`${styles.imageFrame16x9} ${styles.heroImageWrap}`}>
-        <Image
-          src="/images/services/services-hero.webp"
-          alt="Pencil and watercolour drawing of a building moving from first sketch to finished, occupied space"
-          fill
-          priority
-          sizes="(max-width: 700px) 88vw, 91vw"
-          className={styles.coverImage}
-        />
-      </div>
     </section>
   );
 }

@@ -384,7 +384,7 @@
 .office img,
 .staticStudioImage img {
   object-fit: cover;
-  object-position: 44% center;
+  object-position: center 62%;
 }
 
 .chapter,
@@ -1189,9 +1189,9 @@
     background: #3a0d10;
   }
 
-  .staticImage[data-image='office-photo'] {
-    width: min(100%, 780px);
-    aspect-ratio: 4 / 3;
+  .staticImage[data-image='cafe-photo'] {
+    width: min(100%, 560px);
+    aspect-ratio: 8 / 9;
   }
 
   .staticImage img {

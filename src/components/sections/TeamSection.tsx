@@ -20,7 +20,7 @@ const partners = [
 
 export default function TeamSection() {
   return (
-    <section className="team section-wrap">
+    <section id="team" className="team section-wrap">
       <p className="eyebrow section-label">PERSONAL ATTENTION</p>
       <div>
         <h2>Good work starts<br />with <em>good people.</em></h2>

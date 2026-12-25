@@ -122,7 +122,7 @@ export function service(page: ServicePage, group: ServiceGroup) {
   };
 }
 
-export function webPage(type: 'AboutPage' | 'ContactPage', path: string, name: string, description: string) {
+export function webPage(type: 'AboutPage', path: string, name: string, description: string) {
   const url = `${siteUrl}${path}`;
 
   return {

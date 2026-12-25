@@ -8,7 +8,7 @@ export const chapters = {
   spaces: { enter: 6, leave: 21, anchor: 17, word: 'Spaces', image: 'building-sketch' },
   design: { enter: 24, leave: 40, anchor: 34.5, word: 'Design', image: 'building-render' },
   coordination: { enter: 42.92, leave: 62, anchor: 52, word: 'Coordination', image: 'building-lines' },
-  delivery: { enter: 70.85, leave: 87, anchor: 74, word: 'Delivery', image: 'office-photo' },
+  delivery: { enter: 70.85, leave: 87, anchor: 74, word: 'Delivery', image: 'cafe-photo' },
 } as const;
 
 const swapDuration = 2.6;

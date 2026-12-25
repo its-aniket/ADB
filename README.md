@@ -32,7 +32,7 @@ See [`.env.example`](.env.example) for a template.
 
 ## Enquiries
 
-Enquiries are emailed through Resend in production. Without the Resend and enquiry email environment variables configured, local development saves submissions to `.data/enquiries.jsonl` and production returns an error.
+Enquiries are emailed through Resend in production. Without the Resend and enquiry email environment variables configured, local development saves submissions to `.data/enquiries.jsonl` and production returns an error. The contact drawer (src/components/ContactDrawer.tsx) sends both messages and meeting requests; meeting days, times and formats are set in src/constants/enquiry.ts.
 
 ## Deployment
 

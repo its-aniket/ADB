@@ -31,7 +31,7 @@ export const generalFaqs: Faq[] = [
   {
     question: 'How do I start a project with SETU?',
     answer:
-      'You can start a project by submitting the enquiry form on the contact page or reaching the studio by phone. Sharing details about the space, its location and what you have in mind allows the studio to review your requirements, clarify the scope and discuss the initial feasibility or planning stage.',
+      'You can start a project by choosing “Let’s talk” in the menu, where you can send a message or request a meeting, or by calling one of the principal designers. Sharing details about the space, its location and what you have in mind allows the studio to review your requirements, clarify the scope and discuss the initial feasibility or planning stage.',
   },
 ];
 

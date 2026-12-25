@@ -1,0 +1,139 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  align-self: flex-start;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #9a8b8c;
+  border-radius: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+
+.trigger:focus-visible,
+.trigger[aria-expanded='true'] {
+  outline: none;
+  border-bottom: 2px solid var(--brass);
+  padding-bottom: 10px;
+}
+
+.value {
+  min-width: 0;
+}
+
+.chevron {
+  flex-shrink: 0;
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.trigger[aria-expanded='true'] .chevron {
+  color: var(--brass);
+  transform: rotate(180deg);
+}
+
+.list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 6px 0 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid #c6bab7;
+  border-radius: 2px;
+  box-shadow: 0 14px 30px rgba(42, 26, 27, 0.12);
+  scroll-margin: 12px;
+  animation: list-enter 160ms var(--motion-ease) both;
+}
+
+@keyframes list-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 140ms var(--motion-ease);
+}
+
+.optionActive {
+  background: #e6dcd5;
+}
+
+.option[aria-selected='true'] {
+  font-weight: 500;
+}
+
+.check {
+  flex-shrink: 0;
+  color: var(--brass);
+}
+
+@media (max-width: 700px) {
+  .trigger {
+    font-size: 16px;
+  }
+
+  .option {
+    min-height: 48px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list {
+    animation: none;
+  }
+
+  .trigger,
+  .chevron,
+  .option {
+    transition: none;
+  }
+}

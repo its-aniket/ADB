@@ -25,12 +25,6 @@ export function GET(): Response {
       description:
         'Sixteen services across architecture, interior design, MEP coordination and project management consultancy, with a six-stage process.',
     },
-    {
-      label: 'Contact us',
-      url: `${siteUrl}/contact-us`,
-      description:
-        'Project enquiry form and phone numbers to share your space, location and what you have in mind.',
-    },
   ];
 
   const serviceSections = servicePages.flatMap((page) => {
@@ -60,12 +54,6 @@ export function GET(): Response {
     '## Common questions',
     '',
     faqSections,
-    '',
-    '## Contact',
-    '',
-    `- [Contact us](${siteUrl}/contact-us): Submit a project enquiry with your space, location and what you have in mind.`,
-    '- Phone: +91 98231 31050',
-    '- Phone: +91 93079 28110',
     '',
   ].join('\n');
 

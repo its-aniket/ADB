@@ -1,14 +1,14 @@
-'use client';
-
 import type { ReactNode } from 'react';
-import { processStages, serviceGroups } from '@/constants/services';
+import Link from 'next/link';
+import { servicePath } from '@/constants/servicePages';
+import { processStages, serviceGroups, type ServiceGroupId } from '@/constants/services';
 import styles from './services.module.css';
 
-const serviceMetaByNumber = new Map<string, { title: string; groupShortTitle: string }>(
+const serviceMetaByNumber = new Map<string, { title: string; groupShortTitle: string; groupId: ServiceGroupId }>(
   serviceGroups.flatMap(group =>
     group.services.map(service => [
       service.number,
-      { title: service.title, groupShortTitle: group.shortTitle },
+      { title: service.title, groupShortTitle: group.shortTitle, groupId: group.id },
     ]),
   ),
 );
@@ -59,11 +59,7 @@ const stageIcons: Record<string, ReactNode> = {
   ),
 };
 
-type ProcessTimelineProps = {
-  onSelectService: (serviceNumber: string, moveFocus?: boolean) => void;
-};
-
-export default function ProcessTimeline({ onSelectService }: ProcessTimelineProps) {
+export default function ProcessTimeline() {
   return (
     <section className={`section-wrap ${styles.processSection}`} aria-labelledby="process-title">
       <div className="section-heading">
@@ -102,21 +98,17 @@ export default function ProcessTimeline({ onSelectService }: ProcessTimelineProp
             <div className={styles.stageChips}>
               {stage.services.map(serviceNumber => {
                 const meta = serviceMetaByNumber.get(serviceNumber);
+                if (!meta) return null;
                 return (
-                  <button
+                  <Link
                     key={serviceNumber}
-                    type="button"
+                    href={`${servicePath(meta.groupId)}#service-${serviceNumber}`}
                     className={styles.stageChip}
-                    title={meta ? `${serviceNumber} — ${meta.title}` : serviceNumber}
-                    aria-label={
-                      meta
-                        ? `Open service ${serviceNumber}: ${meta.title} in ${meta.groupShortTitle}`
-                        : `Open service ${serviceNumber}`
-                    }
-                    onClick={event => onSelectService(serviceNumber, event.detail === 0)}
+                    title={`${serviceNumber} — ${meta.title}`}
+                    aria-label={`Open service ${serviceNumber}: ${meta.title} in ${meta.groupShortTitle}`}
                   >
                     {serviceNumber}
-                  </button>
+                  </Link>
                 );
               })}
             </div>
