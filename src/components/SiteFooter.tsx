@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { servicePages, servicePath } from '@/constants/servicePages';
-import { mainPhone, oneLineAddress, openingHours, secondaryPhone } from '@/constants/site';
+import { mainPhone, mapEmbedUrl, mapLinkUrl, oneLineAddress, openingHours, secondaryPhone } from '@/constants/site';
 import FooterContact from './FooterContact';
 import { SetuMark } from './Logo';
 import VisionWrapperCredit from './VisionWrapperCredit';
@@ -68,7 +68,7 @@ export default function SiteFooter() {
           </div>
         </nav>
 
-        <div>
+        <div className={styles.contact}>
           <h2 className={styles.heading}>Contact</h2>
           <ul className={`${styles.list} ${styles.contactList}`}>
             {[mainPhone, secondaryPhone].map(phone => (
@@ -82,6 +82,24 @@ export default function SiteFooter() {
           </ul>
           <address className={styles.address}>{oneLineAddress}</address>
           <p className={styles.hours}>{openingHours.label}</p>
+        </div>
+
+        <div className={styles.map}>
+          <iframe
+            src={mapEmbedUrl}
+            title="Map showing the SETU Design Concepts office in Kothrud, Pune"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+          <a
+            href={mapLinkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.link}
+          >
+            Open in Google Maps <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </div>
       </div>
 

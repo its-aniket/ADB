@@ -8,8 +8,19 @@ const clients: { name: string; logo?: string }[] = [
   { name: 'BNCA', logo: 'bnca.png' },
   { name: 'Concentric AI', logo: 'concentric-ai.png' },
   { name: 'WIPRO PARI', logo: 'wipro-pari.png' },
-  { name: 'Ador' },
-  { name: 'Jabil' },
+  { name: 'Ador', logo: 'ador.svg' },
+  { name: 'Jabil', logo: 'jabil.svg' },
+  { name: 'Vi · Vodafone Idea', logo: 'vi.svg' },
+  { name: 'Concentrix', logo: 'concentrix.svg' },
+  { name: 'CBRE', logo: 'cbre.svg' },
+  { name: 'L&T Infotech', logo: 'lnt-infotech.png' },
+  { name: 'Flex', logo: 'flex.svg' },
+  { name: 'Eagle Electric', logo: 'eagle-electric.png' },
+  { name: 'Credit Suisse', logo: 'credit-suisse.svg' },
+  { name: 'Exim Management', logo: 'exim-management.png' },
+  { name: 'Knight Frank', logo: 'knight-frank.svg' },
+  { name: 'Millenium Software', logo: 'millenium-software.png' },
+  { name: 'Neo Jurix', logo: 'neo-jurix.png' },
 ];
 
 export default function ClientsSection() {
