@@ -48,21 +48,42 @@
 }
 
 .marker {
+  position: relative;
   flex-shrink: 0;
-  color: var(--brass);
-  font-size: 22px;
-  line-height: 1;
+  width: 14px;
+  height: 22px;
+}
+
+.marker::before,
+.marker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--brass);
+  transform: translate(-50%, -50%);
 }
 
 .marker::before {
-  content: '+';
+  width: 12px;
+  height: 1px;
 }
 
-.question[open] .marker::before {
-  content: '−';
+.marker::after {
+  width: 1px;
+  height: 12px;
+  transition: transform var(--motion-panel) var(--motion-ease);
 }
 
-.question > p {
+.question[open]:not([data-closing]) .marker::after {
+  transform: translate(-50%, -50%) scaleY(0);
+}
+
+.answer {
+  overflow: hidden;
+}
+
+.answer > p {
   max-width: 65ch;
   padding: 0 36px 22px 0;
   color: var(--muted);
@@ -75,7 +96,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .question > p {
+  .answer > p {
     padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker::after,
+  .section :global(.reveal-ready) {
+    transition: none;
   }
 }

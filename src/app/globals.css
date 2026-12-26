@@ -316,3 +316,36 @@ h1.heading-h2 em{color:inherit;letter-spacing:-.045em}
     margin: 8px 0 0;
   }
 }
+
+/* Service detail entrances use the shared heading motion and a soft image reveal. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-service-hero-copy] > * {
+    animation: heading-enter 550ms var(--motion-ease) both;
+  }
+
+  [data-service-hero-copy] > :nth-child(2) { animation-delay: 60ms; }
+  [data-service-hero-copy] > :nth-child(3) { animation-delay: 120ms; }
+  [data-service-hero-copy] > :nth-child(4) { animation-delay: 180ms; }
+
+  [data-service-hero-image] {
+    animation: service-image-enter 800ms var(--motion-ease) both;
+  }
+
+  [data-service-reveal="image"].media-ready {
+    opacity: 0;
+    clip-path: inset(0 0 12% 0);
+  }
+
+  [data-service-reveal="image"].media-ready.motion-visible {
+    animation: service-image-enter 800ms var(--motion-ease) var(--entrance-delay, 0ms) both;
+  }
+
+  @keyframes service-image-enter {
+    from { opacity: 0; clip-path: inset(0 0 12% 0); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-service-reveal].reveal-ready { transition: none; }
+}
