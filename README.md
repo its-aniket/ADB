@@ -25,14 +25,16 @@ See [`.env.example`](.env.example) for a template.
 
 | Variable | Description | Default / Example |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical public site URL without a trailing slash | `https://setudesignconcepts.com` |
-| `RESEND_API_KEY` | Resend API key for sending enquiry emails (secret; set in Vercel) | — |
-| `ENQUIRY_TO_EMAIL` | Recipient address(es) where enquiries arrive (comma-separated allowed) | — |
-| `ENQUIRY_FROM_EMAIL` | Sender address for enquiry emails (domain must be verified in Resend) | `"SETU Website <enquiries@setudesignconcepts.com>"` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical public site URL without a trailing slash | `https://www.setudesignconcepts.com` |
+| `SMTP_USER` | GoDaddy Professional Email mailbox address for sending enquiries | - |
+| `SMTP_PASSWORD` | SMTP mailbox password (secret; set in Vercel) | - |
+| `SMTP_HOST` | Optional SMTP server hostname | `smtpout.secureserver.net` |
+| `SMTP_PORT` | Optional SMTP server port (`465` uses SSL/TLS; other ports use STARTTLS) | `465` |
+| `ENQUIRY_TO_EMAIL` | Optional recipient address(es) where enquiries arrive (comma-separated allowed) | Defaults to `SMTP_USER` |
 
 ## Enquiries
 
-Enquiries are emailed through Resend in production. Without the Resend and enquiry email environment variables configured, local development saves submissions to `.data/enquiries.jsonl` and production returns an error. The contact drawer (src/components/ContactDrawer.tsx) sends both messages and meeting requests; meeting days, times and formats are set in src/constants/enquiry.ts.
+Enquiries are emailed via SMTP through the studio's GoDaddy Professional Email mailbox (`src/app/api/enquiries/route.ts`). When `SMTP_USER` and `SMTP_PASSWORD` are not configured, local development saves submissions to `.data/enquiries.jsonl` and production returns a 503 error. The contact drawer (`src/components/ContactDrawer.tsx`) sends both messages and meeting requests; meeting days, times and formats are set in `src/constants/enquiry.ts`.
 
 ## Deployment
 

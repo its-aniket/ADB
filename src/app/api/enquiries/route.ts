@@ -1,6 +1,7 @@
 import { mkdir, appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import nodemailer from 'nodemailer';
 import {
   enquiryServices,
   formatMeetingDate,
@@ -10,6 +11,7 @@ import {
 } from '@/constants/enquiry';
 
 export const runtime = 'nodejs';
+export const maxDuration = 30;
 const services = new Set<string>(enquiryServices);
 const formats = new Set<string>(meetingFormats);
 const times = new Set<string>(meetingTimes);
@@ -73,10 +75,18 @@ export async function POST(request: Request) {
 
   const id = randomUUID();
   const receivedAt = new Date(now);
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = (process.env.ENQUIRY_TO_EMAIL ?? '').split(',').map(address => address.trim()).filter(Boolean);
-  const from = process.env.ENQUIRY_FROM_EMAIL?.trim() || 'SETU Website <enquiries@setudesignconcepts.com>';
-  if (apiKey && to.length) {
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASSWORD;
+  if (user && pass) {
+    const host = process.env.SMTP_HOST?.trim() || 'smtpout.secureserver.net';
+    const rawPort = process.env.SMTP_PORT?.trim();
+    const parsedPort = rawPort ? Number(rawPort) : 465;
+    const port = Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort <= 65535 ? parsedPort : 465;
+    const configuredTo = (process.env.ENQUIRY_TO_EMAIL ?? '')
+      .split(',')
+      .map(address => address.trim())
+      .filter(Boolean);
+    const recipients = configuredTo.length ? configuredTo : [user];
     const cleanName = name.replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, '');
     const subject = type === 'meeting'
       ? `Meeting request: ${formatMeetingDate(date)}, ${time} from ${cleanName}`
@@ -93,19 +103,34 @@ export async function POST(request: Request) {
       type === 'meeting' ? (message || 'No message') : message,
     ].join('\n');
     try {
-      const response = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-          'Idempotency-Key': id,
-        },
-        signal: AbortSignal.timeout(10000),
-        body: JSON.stringify({ from, to, reply_to: email, subject, text }),
+      const transport = nodemailer.createTransport({
+        host,
+        port,
+        secure: port === 465,
+        requireTLS: port !== 465,
+        auth: { user, pass },
+        connectionTimeout: 10000,
+        greetingTimeout: 10000,
+        socketTimeout: 10000,
       });
-      if (response.ok) return Response.json({ ok: true }, { status: 201 });
-      console.error('Resend enquiry failed', response.status);
-    } catch { console.error('Resend enquiry request failed'); }
+      await transport.sendMail({
+        from: { name: 'SETU Website', address: user },
+        to: recipients,
+        replyTo: { name: cleanName, address: email },
+        subject,
+        text,
+        messageId: `<${id}@setudesignconcepts.com>`,
+        disableFileAccess: true,
+        disableUrlAccess: true,
+      });
+      return Response.json({ ok: true }, { status: 201 });
+    } catch (error) {
+      const code =
+        error && typeof error === 'object' && 'code' in error && typeof error.code === 'string' && error.code
+          ? error.code
+          : 'unknown';
+      console.error('Enquiry email failed', code);
+    }
     return Response.json({ error: 'Unable to send enquiry' }, { status: 502 });
   }
   if (process.env.NODE_ENV === 'production') {

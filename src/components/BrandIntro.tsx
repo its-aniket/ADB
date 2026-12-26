@@ -1,15 +1,25 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { SetuMark } from './Logo';
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+let introPlayed = false;
+
 export default function BrandIntro({ onReveal, onComplete }: { onReveal: () => void; onComplete: () => void }) {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(() => !introPlayed);
   const overlay = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLDivElement>(null);
   const finish = useRef<() => void>(() => {});
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
+    if (introPlayed || window.location.hash !== '') {
+      introPlayed = true;
+      setVisible(false);
+      onComplete();
+      return;
+    }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reducedMotion.matches) { setVisible(false); onComplete(); return; }
     const target = document.querySelector<HTMLElement>('.site-header .setu-logo');
@@ -30,6 +40,7 @@ export default function BrandIntro({ onReveal, onComplete }: { onReveal: () => v
     const complete = () => {
       if (ended) return;
       ended = true;
+      introPlayed = true;
       restore();
       setVisible(false);
       onComplete();

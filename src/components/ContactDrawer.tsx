@@ -276,7 +276,7 @@ export default function ContactDrawer() {
       const response = await fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(30000),
         body: JSON.stringify({
           type: requestTab,
           name,
