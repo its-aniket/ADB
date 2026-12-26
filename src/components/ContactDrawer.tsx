@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type FormEvent,
@@ -18,6 +19,7 @@ import {
   meetingTimes,
 } from '@/constants/enquiry';
 import { servicePages, servicePath } from '@/constants/servicePages';
+import SentScene from './SentScene';
 import ServiceSelect from './ServiceSelect';
 import styles from './ContactDrawer.module.css';
 
@@ -28,9 +30,10 @@ type ContactDrawerEventDetail = {
   service?: string;
 };
 
-type SubmittedState =
+type SubmittedState = { id: number; email: string } & (
   | { type: 'message'; firstName: string }
-  | { type: 'meeting'; formattedDate: string; time: string; format: string };
+  | { type: 'meeting'; formattedDate: string; time: string; format: string }
+);
 
 type SavedScrollStyles = {
   overflow: string;
@@ -73,7 +76,9 @@ export default function ContactDrawer() {
   const scrollLockRef = useRef<SavedScrollStyles | null>(null);
   const messageTabRef = useRef<HTMLButtonElement>(null);
   const meetingTabRef = useRef<HTMLButtonElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const statusHeadingRef = useRef<HTMLHeadingElement>(null);
+  const submissionIdRef = useRef(0);
 
   const [isClosing, setIsClosing] = useState(false);
   const [activeTab, setActiveTab] = useState<ContactTab>('message');
@@ -207,9 +212,10 @@ export default function ContactDrawer() {
     };
   }, [openDrawer, pathname]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (submitted) {
-      statusHeadingRef.current?.focus();
+      if (bodyRef.current) bodyRef.current.scrollTop = 0;
+      statusHeadingRef.current?.focus({ preventScroll: true });
     }
   }, [submitted]);
 
@@ -268,6 +274,7 @@ export default function ContactDrawer() {
 
     const requestTab = activeTab;
     const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
     const selectedDate = date;
     const selectedTime = time;
     const selectedFormat = format;
@@ -297,8 +304,11 @@ export default function ContactDrawer() {
       }
 
       const firstName = trimmedName.split(/\s+/)[0] || trimmedName;
+      const submissionId = ++submissionIdRef.current;
       if (requestTab === 'meeting') {
         setSubmitted({
+          id: submissionId,
+          email: trimmedEmail,
           type: 'meeting',
           formattedDate: formatMeetingDate(selectedDate),
           time: selectedTime,
@@ -306,6 +316,8 @@ export default function ContactDrawer() {
         });
       } else {
         setSubmitted({
+          id: submissionId,
+          email: trimmedEmail,
           type: 'message',
           firstName,
         });
@@ -391,7 +403,7 @@ export default function ContactDrawer() {
           </div>
         </header>
 
-        <div className={styles.body}>
+        <div ref={bodyRef} className={styles.body}>
           <div
             id="contact-tabpanel"
             role="tabpanel"
@@ -400,38 +412,58 @@ export default function ContactDrawer() {
             }
           >
             {submitted ? (
-              <div className={styles.confirmation} role="status">
-                <h3
-                  id="contact-status-heading"
-                  ref={statusHeadingRef}
-                  tabIndex={-1}
-                  className={styles.confirmationHeading}
-                >
-                  {submitted.type === 'message'
-                    ? `Thank you, ${submitted.firstName}.`
-                    : 'Meeting requested.'}
-                </h3>
-                {submitted.type === 'message' ? (
-                  <p className={styles.confirmationCopy}>
-                    Your message has reached us. We will get back to you soon.
-                  </p>
-                ) : (
-                  <>
-                    <p className={styles.confirmationDetails}>
-                      {`${submitted.formattedDate}, ${submitted.time} · ${submitted.format}`}
-                    </p>
-                    <p className={styles.confirmationCopy}>
-                      We will confirm the time with you by phone or email.
-                    </p>
-                  </>
-                )}
-                <button
-                  type="button"
-                  className={styles.doneButton}
-                  onClick={closeDrawer}
-                >
-                  Done
-                </button>
+              <div className={styles.confirmation}>
+                <SentScene key={submitted.id} />
+                <div className={styles.confirmationText} role="status">
+                  <h3
+                    id="contact-status-heading"
+                    ref={statusHeadingRef}
+                    tabIndex={-1}
+                    className={styles.confirmationHeading}
+                  >
+                    {submitted.type === 'message'
+                      ? `Thank you, ${submitted.firstName}.`
+                      : 'Meeting requested.'}
+                  </h3>
+                  <div className={styles.confirmationContent}>
+                    {submitted.type === 'message' ? (
+                      <p className={styles.confirmationCopy}>
+                        Your message has reached our studio. We will reply to{' '}
+                        <span className={styles.confirmationEmail}>{submitted.email}</span>.
+                      </p>
+                    ) : (
+                      <>
+                        <dl className={styles.confirmationDetails}>
+                          <div>
+                            <dt>Day</dt>
+                            <dd>{submitted.formattedDate}</dd>
+                          </div>
+                          <div>
+                            <dt>Time</dt>
+                            <dd>{submitted.time}, India time (IST)</dd>
+                          </div>
+                          <div>
+                            <dt>Format</dt>
+                            <dd>{submitted.format}</dd>
+                          </div>
+                        </dl>
+                        <p className={styles.confirmationCopy}>
+                          We will confirm the time with you by phone, or by email at{' '}
+                          <span className={styles.confirmationEmail}>{submitted.email}</span>.
+                        </p>
+                      </>
+                    )}
+                  </div>
+                </div>
+                <div className={styles.confirmationAction}>
+                  <button
+                    type="button"
+                    className={styles.doneButton}
+                    onClick={closeDrawer}
+                  >
+                    Done
+                  </button>
+                </div>
               </div>
             ) : (
               <form className={styles.form} onSubmit={handleSubmit}>

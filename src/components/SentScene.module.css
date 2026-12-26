@@ -1,0 +1,283 @@
+.scene {
+  --scene-white: #fffdf8;
+  --scene-tone: #e9e0d2;
+  --scene-liner: #ead9ae;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.paper {
+  fill: var(--paper);
+}
+
+.white {
+  fill: var(--scene-white);
+}
+
+.tone {
+  fill: var(--scene-tone);
+}
+
+.liner {
+  fill: var(--scene-liner);
+}
+
+.secondary {
+  stroke-width: 1;
+}
+
+.faint {
+  stroke-width: 0.75;
+  stroke-opacity: 0.4;
+}
+
+@media (max-width: 519px) {
+  .scene {
+    stroke-width: 1.8;
+  }
+
+  .secondary {
+    stroke-width: 1.2;
+  }
+
+  .faint {
+    stroke-width: 0.85;
+  }
+}
+
+.gold {
+  fill: #d4a84c;
+  stroke: none;
+}
+
+.sealInset {
+  fill: none;
+  stroke: #a87f2c;
+}
+
+.draw {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: draw 650ms var(--motion-ease);
+}
+
+.draw.paper,
+.draw.white,
+.draw.tone {
+  fill-opacity: 1;
+  animation: draw 650ms var(--motion-ease), reveal-tone 400ms var(--motion-ease) 250ms both;
+}
+
+.envelope {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: translate(277.75px, 87px) rotate(0deg);
+  animation: travel 1100ms linear 1350ms both;
+}
+
+.appear {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: translateY(0);
+  opacity: 1;
+  animation: appear 300ms var(--motion-ease) both;
+}
+
+.letter {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: translateY(0);
+  animation: insert-letter 500ms cubic-bezier(0.65, 0, 0.35, 1) 350ms both;
+}
+
+.openFlap,
+.closedFlap {
+  transform-box: view-box;
+  transform-origin: 0 -38px;
+}
+
+.openFlap {
+  transform: scaleY(0);
+  visibility: hidden;
+  animation: fold-open 125ms ease-in 850ms both;
+}
+
+.closedFlap {
+  transform: scaleY(1);
+  visibility: visible;
+  animation: fold-closed 125ms ease-out 975ms both;
+}
+
+.seal {
+  transform-box: view-box;
+  transform-origin: 0 -18px;
+  transform: scale(1);
+  opacity: 1;
+  animation: press-seal 180ms var(--motion-ease) 1100ms both;
+}
+
+.window,
+.light {
+  animation: light-window 450ms var(--motion-ease) 2450ms both;
+}
+
+.window {
+  opacity: 1;
+}
+
+.light {
+  opacity: 0.16;
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reveal-tone {
+  from {
+    fill-opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes insert-letter {
+  from {
+    transform: translateY(-41px);
+  }
+}
+
+@keyframes fold-open {
+  from {
+    transform: scaleY(1);
+    visibility: visible;
+  }
+}
+
+@keyframes fold-closed {
+  from {
+    transform: scaleY(0);
+    visibility: hidden;
+  }
+}
+
+@keyframes press-seal {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes light-window {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Sample the bank and cubic deck at smoothstep-eased x positions.
+   Each translation is the envelope's base centre; rotation is the deck tangent. */
+@keyframes travel {
+  0% {
+    transform: translate(32.5px, 87px) rotate(0deg);
+  }
+  5% {
+    transform: translate(34.278px, 87px) rotate(0deg);
+  }
+  10% {
+    transform: translate(39.367px, 87px) rotate(0deg);
+  }
+  15% {
+    transform: translate(47.399px, 87px) rotate(0deg);
+  }
+  20% {
+    transform: translate(58.006px, 87px) rotate(0deg);
+  }
+  25% {
+    transform: translate(70.82px, 86.336px) rotate(-10.722deg);
+  }
+  30% {
+    transform: translate(85.474px, 81.198px) rotate(-25.975deg);
+  }
+  35% {
+    transform: translate(101.599px, 71.842px) rotate(-32.746deg);
+  }
+  40% {
+    transform: translate(118.828px, 60.746px) rotate(-31.414deg);
+  }
+  45% {
+    transform: translate(136.793px, 51.709px) rotate(-19.701deg);
+  }
+  50% {
+    transform: translate(155.125px, 49.248px) rotate(6.75deg);
+  }
+  55% {
+    transform: translate(173.457px, 55.289px) rotate(26.65deg);
+  }
+  60% {
+    transform: translate(191.422px, 65.987px) rotate(33.1deg);
+  }
+  65% {
+    transform: translate(208.651px, 76.944px) rotate(30.363deg);
+  }
+  70% {
+    transform: translate(224.776px, 84.633px) rotate(18.665deg);
+  }
+  75% {
+    transform: translate(239.43px, 87px) rotate(0deg);
+  }
+  80% {
+    transform: translate(252.244px, 87px) rotate(0deg);
+  }
+  85% {
+    transform: translate(262.851px, 87px) rotate(0deg);
+  }
+  90% {
+    transform: translate(270.883px, 87px) rotate(0deg);
+  }
+  95% {
+    transform: translate(275.972px, 87px) rotate(0deg);
+  }
+  100% {
+    transform: translate(277.75px, 87px) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw,
+  .envelope,
+  .appear,
+  .letter,
+  .openFlap,
+  .closedFlap,
+  .seal,
+  .window,
+  .light {
+    animation: none;
+  }
+
+  .draw.paper,
+  .draw.white,
+  .draw.tone {
+    animation: none;
+  }
+}
