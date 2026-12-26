@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import AboutPage from '@/components/pages/AboutPage';
 import JsonLd from '@/components/JsonLd';
 import { siteName } from '@/constants/site';
-import { breadcrumbs, webPage } from '@/lib/structuredData';
+import { aboutFaqs } from '@/constants/faqs';
+import { breadcrumbs, faqPage, webPage } from '@/lib/structuredData';
 
-const title = 'About SETU Design Concepts | Architecture & Interiors Studio';
+const title = 'About SETU Design Concepts | Pune design studio';
 const description =
-  'Meet the studio behind SETU Design Concepts, bringing architecture, interior design and project management together with one accountable team.';
+  'Meet SETU Design Concepts, a Pune studio led by two Principal Interior Designers, providing architecture, interior design and PMC across India.';
 
 export const metadata: Metadata = {
   title,
@@ -39,6 +40,7 @@ export default function AboutUsPage() {
         { name: 'Home', path: '/' },
         { name: 'About us', path: '/about-us' },
       ])} />
+      <JsonLd data={faqPage(aboutFaqs, '/about-us')} />
       <AboutPage />
     </>
   );

@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Local contact enquiries
 /.data/
+
+# Source case study boards hold internal client status; only the cropped webp files are public
+/public/images/case-studies/*.jpeg

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
@@ -75,7 +76,11 @@ export default function WorkSection({ onFilterChange }: { onFilterChange?: (cate
               <p className="eyebrow">SELECTED SPACES</p>
               <h2>Work, <em>with feeling.</em></h2>
             </div>
-            <p>A closer look at the spaces<br />and details in our portfolio.</p>
+            <div>
+              <Link href="/case-studies" className="text-link">
+                Read case studies <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
         <div className="filters" aria-label="Filter portfolio">

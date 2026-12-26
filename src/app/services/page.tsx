@@ -5,9 +5,9 @@ import { generalFaqs } from '@/constants/faqs';
 import { siteName } from '@/constants/site';
 import { breadcrumbs, faqPage } from '@/lib/structuredData';
 
-const title = 'Architecture, Interior & PMC Services | SETU Design Concepts';
+const title = 'Architecture, Interiors & PMC Services in Pune | SETU';
 const description =
-  'Explore 16 services across architecture, interior design, MEP coordination and project management. Take one service or the full design-to-delivery scope.';
+  'Explore architecture, interior design, MEP coordination and PMC services from SETU in Pune, with individual services or a combined design and build scope.';
 
 export const metadata: Metadata = {
   title,

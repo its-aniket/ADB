@@ -8,6 +8,8 @@ import FlowHero from '../flow/FlowHero';
 import ServicesStrip from '../sections/ServicesStrip';
 import WorkSection from '../sections/WorkSection';
 import ClientsSection from '../sections/ClientsSection';
+import FaqSection from '../sections/FaqSection';
+import { homeFaqs } from '@/constants/faqs';
 import { useScrollReveal } from '../useScrollReveal';
 
 export default function HomePage() {
@@ -39,6 +41,7 @@ export default function HomePage() {
         <ServicesStrip introComplete={introComplete} showExploreLink />
         <WorkSection onFilterChange={setFilter} />
         <ClientsSection />
+        <FaqSection faqs={homeFaqs} />
       </main>
       <SiteFooter />
     </>

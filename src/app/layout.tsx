@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist } from 'next/font/google';
-import { siteName, siteUrl } from '@/constants/site';
+import { homeDescription as description, homeTitle as title, siteName, siteUrl } from '@/constants/site';
 import ContactDrawer from '@/components/ContactDrawer';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import JsonLd from '@/components/JsonLd';
@@ -8,9 +8,6 @@ import { siteGraph } from '@/lib/structuredData';
 import './globals.css';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
-const title = 'SETU Design Concepts | Architecture, Interior Design & PMC';
-const description =
-  'SETU Design Concepts is an architecture, interior design and project management consultancy in India. One accountable team, from site analysis to handover.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

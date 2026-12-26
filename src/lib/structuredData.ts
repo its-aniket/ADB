@@ -1,12 +1,13 @@
+import { caseStudies, caseStudyImagePath, caseStudyPath, type CaseStudy } from '@/constants/caseStudies';
 import type { Faq } from '@/constants/faqs';
 import { servicePages, servicePath, type ServicePage } from '@/constants/servicePages';
 import { serviceGroups, type ServiceGroup } from '@/constants/services';
-import { siteName, siteUrl } from '@/constants/site';
+import { address, mainPhone, openingHours, secondaryPhone, siteName, siteUrl, socialLinks } from '@/constants/site';
 
 const context = 'https://schema.org';
 const organizationId = `${siteUrl}/#organization`;
 const websiteId = `${siteUrl}/#website`;
-const phones = ['+919823131050', '+919307928110'];
+const phones = [mainPhone, secondaryPhone];
 
 export function siteGraph() {
   return {
@@ -19,9 +20,20 @@ export function siteGraph() {
         url: siteUrl,
         image: `${siteUrl}/opengraph-image`,
         logo: `${siteUrl}/apple-icon`,
-        description: 'Architecture, interior design and project management consultancy. Spaces, design and coordination, from the first idea to the final execution.',
-        telephone: phones,
-        areaServed: { '@type': 'Country', name: 'India' },
+        description: 'Architecture, interior design and project management consultancy studio in Kothrud, Pune, serving clients across India.',
+        address: { '@type': 'PostalAddress', ...address },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: openingHours.days.map(day => `${context}/${day}`),
+          opens: openingHours.opens,
+          closes: openingHours.closes,
+        },
+        telephone: mainPhone,
+        areaServed: [
+          { '@type': 'City', name: 'Pune' },
+          { '@type': 'Country', name: 'India' },
+        ],
+        ...(socialLinks.length > 0 ? { sameAs: socialLinks } : {}),
         contactPoint: phones.map(telephone => ({
           '@type': 'ContactPoint',
           telephone,
@@ -135,5 +147,51 @@ export function webPage(type: 'AboutPage', path: string, name: string, descripti
     isPartOf: { '@id': websiteId },
     about: { '@id': organizationId },
     inLanguage: 'en-IN',
+  };
+}
+
+export function caseStudyWork(study: CaseStudy) {
+  const url = `${siteUrl}${caseStudyPath(study.slug)}`;
+  return {
+    '@context': context,
+    '@type': 'CreativeWork',
+    '@id': `${url}#case-study`,
+    url,
+    name: study.title,
+    description: study.summary,
+    about: { '@id': organizationId },
+    creator: { '@id': organizationId },
+    inLanguage: 'en-IN',
+    image: study.images.map(image => ({
+      '@type': 'ImageObject',
+      contentUrl: `${siteUrl}${caseStudyImagePath(study, image)}`,
+      caption: image.caption,
+      width: image.width,
+      height: image.height,
+    })),
+  };
+}
+
+export function caseStudyCollection(name: string, description: string) {
+  const url = `${siteUrl}/case-studies`;
+  return {
+    '@context': context,
+    '@type': 'CollectionPage',
+    '@id': `${url}#webpage`,
+    url,
+    name,
+    description,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': organizationId },
+    inLanguage: 'en-IN',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: caseStudies.map((study, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: study.title,
+        url: `${siteUrl}${caseStudyPath(study.slug)}`,
+      })),
+    },
   };
 }

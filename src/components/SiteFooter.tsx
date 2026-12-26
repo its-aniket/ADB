@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUp } from 'lucide-react';
 import { servicePages, servicePath } from '@/constants/servicePages';
+import { mainPhone, oneLineAddress, openingHours, secondaryPhone } from '@/constants/site';
 import FooterContact from './FooterContact';
 import { SetuMark } from './Logo';
 import VisionWrapperCredit from './VisionWrapperCredit';
@@ -11,6 +12,7 @@ const exploreLinks = [
   ['About us', '/about-us'],
   ['Services', '/services'],
   ['Selected work', '/#work'],
+  ['Case studies', '/case-studies'],
   ['Our team', '/about-us#team'],
 ] as const;
 
@@ -69,24 +71,17 @@ export default function SiteFooter() {
         <div>
           <h2 className={styles.heading}>Contact</h2>
           <ul className={`${styles.list} ${styles.contactList}`}>
-            <li>
-              <a
-                href="tel:+919823131050"
-                className={`${styles.link} ${styles.phone}`}
-              >
-                +91 98231 31050
-              </a>
-            </li>
-            <li>
-              <a
-                href="tel:+919307928110"
-                className={`${styles.link} ${styles.phone}`}
-              >
-                +91 93079 28110
-              </a>
-            </li>
+            {[mainPhone, secondaryPhone].map(phone => (
+              <li key={phone}>
+                <a href={`tel:${phone.replace(/ /g, '')}`} className={`${styles.link} ${styles.phone}`}>
+                  {phone}
+                </a>
+              </li>
+            ))}
             <FooterContact />
           </ul>
+          <address className={styles.address}>{oneLineAddress}</address>
+          <p className={styles.hours}>{openingHours.label}</p>
         </div>
       </div>
 

@@ -1,15 +1,23 @@
 import type { Metadata } from 'next';
 import HomePage from '@/components/pages/HomePage';
+import JsonLd from '@/components/JsonLd';
+import { homeFaqs } from '@/constants/faqs';
+import { homeDescription, homeTitle } from '@/constants/site';
+import { faqPage } from '@/lib/structuredData';
 
 export const metadata: Metadata = {
-  title: 'SETU Design Concepts | Architecture, Interior Design & PMC',
-  description:
-    'SETU Design Concepts is an architecture, interior design and project management consultancy in India. One accountable team, from site analysis to handover.',
+  title: homeTitle,
+  description: homeDescription,
   alternates: {
     canonical: '/',
   },
 };
 
 export default function Home() {
-  return <HomePage />;
+  return (
+    <>
+      <JsonLd data={faqPage(homeFaqs, '/')} />
+      <HomePage />
+    </>
+  );
 }

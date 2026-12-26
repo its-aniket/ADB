@@ -6,6 +6,8 @@ import SiteHeader from '../SiteHeader';
 import SiteFooter from '../SiteFooter';
 import TeamSection from '../sections/TeamSection';
 import ClientsSection from '../sections/ClientsSection';
+import FaqSection from '../sections/FaqSection';
+import { aboutFaqs } from '@/constants/faqs';
 import { useScrollReveal } from '../useScrollReveal';
 
 export default function AboutPage() {
@@ -27,6 +29,9 @@ export default function AboutPage() {
             <p className="about-studio-body">
               From the first idea and site study to coordinated drawings, tendering and quality checks, one accountable team carries the project through execution, testing and commissioning to final handover.
             </p>
+            <p className="about-studio-body">
+              The studio works from Kothrud, Pune, Maharashtra, with clients across India.
+            </p>
             <a href="#team" className="text-link">
               Meet your project partners <ArrowUpRight size={18} aria-hidden="true" />
             </a>
@@ -43,6 +48,7 @@ export default function AboutPage() {
         </section>
         <TeamSection />
         <ClientsSection />
+        <FaqSection faqs={aboutFaqs} />
       </main>
       <SiteFooter />
     </>

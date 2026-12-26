@@ -3,3 +3,24 @@ export const siteUrl = (
 ).replace(/\/+$/, '');
 
 export const siteName = 'SETU Design Concepts';
+
+export const address = {
+  streetAddress: "'MeghParna', R2/3, Saudamini Complex, Right Bhusari Colony, Paud Road, Kothrud",
+  addressLocality: 'Pune',
+  addressRegion: 'Maharashtra',
+  postalCode: '411038',
+  addressCountry: 'IN',
+} as const;
+
+export const oneLineAddress: string = `${address.streetAddress}, ${address.addressLocality}, ${address.addressRegion} ${address.postalCode}, India`;
+export const openingHours = {
+  days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+  opens: '10:00',
+  closes: '18:00',
+  label: 'Monday to Sunday, 10 am to 6 pm',
+} as const;
+export const mainPhone: string = '+91 93079 28110';
+export const secondaryPhone: string = '+91 98231 31050';
+export const socialLinks: string[] = [];
+export const homeTitle = 'SETU Design Concepts | Architecture, Interiors & PMC in Pune';
+export const homeDescription = 'SETU Design Concepts is an architecture, interior design and project management consultancy studio in Kothrud, Pune, serving clients across India.';

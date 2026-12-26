@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-const clients = [
+const clients: { name: string; logo?: string }[] = [
   { name: 'BNY Software', logo: 'bny.svg' },
   { name: 'WNS Global', logo: 'wns.svg' },
   { name: 'L&T Mindtree · now LTM', logo: 'ltm.svg' },
@@ -8,6 +8,8 @@ const clients = [
   { name: 'BNCA', logo: 'bnca.png' },
   { name: 'Concentric AI', logo: 'concentric-ai.png' },
   { name: 'WIPRO PARI', logo: 'wipro-pari.png' },
+  { name: 'Ador' },
+  { name: 'Jabil' },
 ];
 
 export default function ClientsSection() {
@@ -23,12 +25,16 @@ export default function ClientsSection() {
       <div className="client-grid">
         {clients.map(client => (
           <div className={`client-name${client.logo ? ' has-logo' : ''}`} key={client.name}>
-            {client.logo && (
-              <div className="client-logo">
-                <Image src={`/images/clients/${client.logo}`} alt={`${client.name} logo`} width={180} height={70} unoptimized />
-              </div>
+            {client.logo ? (
+              <>
+                <div className="client-logo">
+                  <Image src={`/images/clients/${client.logo}`} alt={`${client.name} logo`} width={180} height={70} unoptimized />
+                </div>
+                <span>{client.name}</span>
+              </>
+            ) : (
+              <span className="client-text">{client.name}</span>
             )}
-            <span>{client.name}</span>
           </div>
         ))}
       </div>

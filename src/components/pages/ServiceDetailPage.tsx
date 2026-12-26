@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { caseStudies, caseStudyPath } from '@/constants/caseStudies';
 import { serviceFaqs } from '@/constants/faqs';
 import { serviceArt } from '@/constants/serviceArt';
 import { servicePath, type ServicePage } from '@/constants/servicePages';
@@ -17,6 +18,8 @@ type ServiceDetailPageProps = {
 };
 
 export default function ServiceDetailPage({ page, group }: ServiceDetailPageProps) {
+  const relatedStudies = caseStudies.filter(study => study.service === group.id);
+
   return (
     <>
       <SiteHeader />
@@ -89,6 +92,23 @@ export default function ServiceDetailPage({ page, group }: ServiceDetailPageProp
             })}
           </div>
         </section>
+
+        {relatedStudies.length > 0 ? (
+          <section className={`section-wrap ${styles.other}`} aria-labelledby="related-studies-heading">
+            <div className="section-heading">
+              <h2 id="related-studies-heading">Case studies</h2>
+            </div>
+            <ul>
+              {relatedStudies.map(study => (
+                <li key={study.slug}>
+                  <Link className="text-link" href={caseStudyPath(study.slug)}>
+                    {study.title} <ArrowUpRight size={18} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <FaqSection faqs={serviceFaqs[group.id]} />
 

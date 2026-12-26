@@ -12,7 +12,7 @@
 
 .main {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1.3fr);
   gap: clamp(32px, 5vw, 88px);
   padding-top: clamp(48px, 5.5vw, 84px);
   padding-bottom: clamp(48px, 5.5vw, 84px);
@@ -87,6 +87,19 @@
 .phone {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.address,
+.hours {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 14px;
+  max-width: 36ch;
+}
+
+.address {
+  font-style: normal;
 }
 
 .bottomInner {

@@ -1,7 +1,8 @@
-import { generalFaqs } from '@/constants/faqs';
+import { caseStudies, caseStudyPath } from '@/constants/caseStudies';
+import { aboutFaqs, generalFaqs, homeFaqs } from '@/constants/faqs';
 import { servicePages, servicePath } from '@/constants/servicePages';
 import { serviceGroups, servicesIntro } from '@/constants/services';
-import { siteName, siteUrl } from '@/constants/site';
+import { mainPhone, oneLineAddress, openingHours, siteName, siteUrl } from '@/constants/site';
 
 export const dynamic = 'force-static';
 
@@ -34,7 +35,7 @@ export function GET(): Response {
     return [`- [${group.title}](${siteUrl}${servicePath(page.groupId)}): ${group.intro}\n${items}`];
   });
 
-  const faqSections = generalFaqs
+  const faqSections = [...homeFaqs, ...aboutFaqs, ...generalFaqs]
     .map((faq) => `### ${faq.question}\n${faq.answer}`)
     .join('\n\n');
 
@@ -43,6 +44,13 @@ export function GET(): Response {
     '',
     `> ${servicesIntro}`,
     '',
+    '## Location and contact',
+    '',
+    `- Address: ${oneLineAddress}`,
+    `- Opening hours: ${openingHours.label}`,
+    `- Main phone: ${mainPhone} (Bhairavi Shevade, Principal Interior Designer)`,
+    '- Areas served: clients across India from Pune.',
+    '',
     '## Pages',
     '',
     ...pages.map((page) => `- [${page.label}](${page.url}): ${page.description}`),
@@ -50,6 +58,11 @@ export function GET(): Response {
     '## Services',
     '',
     ...serviceSections,
+    '',
+    '## Case studies',
+    '',
+    `- [Case studies](${siteUrl}/case-studies): Office projects and the scope of SETU’s work.`,
+    ...caseStudies.map(study => `- [${study.title}](${siteUrl}${caseStudyPath(study.slug)}): ${study.summary}`),
     '',
     '## Common questions',
     '',
