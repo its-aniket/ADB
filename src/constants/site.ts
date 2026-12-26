@@ -5,7 +5,7 @@ export const siteUrl = (
 export const siteName = 'SETU Design Concepts';
 
 export const address = {
-  streetAddress: "'MeghParna', R2/3, Saudamini Complex, Right Bhusari Colony, Paud Road, Kothrud",
+  streetAddress: "S. No. 91/1, A Sahakarvrind Gruhasanstha Maryadit, 2, Malhar, Plot No. 76 A, Lane Number 14, Sahakar Vrinda Society, Ramkrishna Paramhans Nagar, Kothrud",
   addressLocality: 'Pune',
   addressRegion: 'Maharashtra',
   postalCode: '411038',
@@ -19,8 +19,8 @@ export const openingHours = {
   closes: '18:00',
   label: 'Monday to Sunday, 10 am to 6 pm',
 } as const;
-const mapPin = '18.51172,73.78940';
-export const mapEmbedUrl: string = `https://www.google.com/maps?q=${mapPin}&z=16&hl=en&output=embed`;
+const mapPin = '18.5126009,73.8047381';
+export const mapEmbedUrl: string = `https://www.google.com/maps?q=${mapPin}&z=17&hl=en&output=embed`;
 export const mapLinkUrl: string = `https://www.google.com/maps/search/?api=1&query=${mapPin}`;
 export const mainPhone: string = '+91 93079 28110';
 export const secondaryPhone: string = '+91 98231 31050';

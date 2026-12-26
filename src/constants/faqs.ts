@@ -39,7 +39,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "Where is SETU Design Concepts based?",
     answer:
-      "SETU Design Concepts is based in Kothrud, Pune, Maharashtra. The studio is located at 'MeghParna', R2/3, Saudamini Complex, Right Bhusari Colony, Paud Road, Kothrud, Pune, Maharashtra 411038, India. Clients can contact the studio to discuss architecture, interior design and project management consultancy (PMC) requirements.",
+      "SETU Design Concepts is based in Kothrud, Pune, Maharashtra. The studio is located at S. No. 91/1, A Sahakarvrind Gruhasanstha Maryadit, 2, Malhar, Plot No. 76 A, Lane Number 14, Sahakar Vrinda Society, Ramkrishna Paramhans Nagar, Kothrud, Pune, Maharashtra 411038, India. Clients can contact the studio to discuss architecture, interior design and project management consultancy (PMC) requirements.",
   },
   {
     question: "Which areas does SETU serve?",
@@ -59,7 +59,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "What are SETU's opening hours, and how can I visit?",
     answer:
-      "SETU Design Concepts is open Monday to Sunday, from 10 am to 6 pm. To arrange a visit to the studio at MeghParna in Kothrud, Pune, call Bhairavi Shevade on +91 93079 28110 or use the meeting request option on the website to discuss a suitable time.",
+      "SETU Design Concepts is open Monday to Sunday, from 10 am to 6 pm. To arrange a visit to the studio at Malhar, Lane Number 14, Kothrud, Pune, call Bhairavi Shevade on +91 93079 28110 or use the meeting request option on the website to discuss a suitable time.",
   },
   {
     question: "How do I choose between design-only, turnkey and PMC services?",
@@ -82,7 +82,7 @@ export const aboutFaqs: Faq[] = [
   {
     question: "Where is the SETU Design Concepts office?",
     answer:
-      "The SETU Design Concepts office is at 'MeghParna', R2/3, Saudamini Complex, Right Bhusari Colony, Paud Road, Kothrud, Pune, Maharashtra 411038, India. The studio is open Monday to Sunday, from 10 am to 6 pm, and can be reached on +91 93079 28110 to arrange a visit.",
+      "The SETU Design Concepts office is at S. No. 91/1, A Sahakarvrind Gruhasanstha Maryadit, 2, Malhar, Plot No. 76 A, Lane Number 14, Sahakar Vrinda Society, Ramkrishna Paramhans Nagar, Kothrud, Pune, Maharashtra 411038, India. The studio is open Monday to Sunday, from 10 am to 6 pm, and can be reached on +91 93079 28110 to arrange a visit.",
   },
   {
     question: "What happens in the first conversation with SETU?",
