@@ -2,10 +2,10 @@ import Image from 'next/image';
 
 const clients: { name: string; logo?: string }[] = [
   { name: 'BNY Software', logo: 'bny.svg' },
-  { name: 'WNS Global', logo: 'wns.svg' },
+  { name: 'WNS Global', logo: 'wns.webp' },
   { name: 'L&T Mindtree · now LTM', logo: 'ltm.svg' },
-  { name: 'HNIMR · Management & Research', logo: 'hnimr.png' },
-  { name: 'BNCA', logo: 'bnca.png' },
+  { name: 'HNIMR · Management & Research', logo: 'hnimr.webp' },
+  { name: 'BNCA', logo: 'bnca.webp' },
   { name: 'Concentric AI', logo: 'concentric-ai.png' },
   { name: 'WIPRO PARI', logo: 'wipro-pari.png' },
   { name: 'Ador', logo: 'ador.svg' },
@@ -13,14 +13,14 @@ const clients: { name: string; logo?: string }[] = [
   { name: 'Vi · Vodafone Idea', logo: 'vi.svg' },
   { name: 'Concentrix', logo: 'concentrix.svg' },
   { name: 'CBRE', logo: 'cbre.svg' },
-  { name: 'L&T Infotech', logo: 'lnt-infotech.png' },
+  { name: 'L&T Infotech', logo: 'lnt-infotech.webp' },
   { name: 'Flex', logo: 'flex.svg' },
   { name: 'Eagle Electric', logo: 'eagle-electric.png' },
   { name: 'Credit Suisse', logo: 'credit-suisse.svg' },
   { name: 'Exim Management', logo: 'exim-management.png' },
   { name: 'Knight Frank', logo: 'knight-frank.svg' },
   { name: 'Millenium Software', logo: 'millenium-software.png' },
-  { name: 'Neo Jurix', logo: 'neo-jurix.png' },
+  { name: 'Neo Jurix', logo: 'neo-jurix.webp' },
 ];
 
 export default function ClientsSection() {

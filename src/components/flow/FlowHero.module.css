@@ -186,7 +186,7 @@
 .buildingLines {
   opacity: 0;
   background: var(--trace-ink);
-  mask: url('/scenes/building-lines.png') center / contain no-repeat;
+  mask: url('/scenes/building-lines.webp') center / contain no-repeat;
 }
 
 .wipeImage {

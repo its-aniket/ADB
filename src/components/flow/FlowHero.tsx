@@ -205,7 +205,6 @@ export default function FlowHero({ ready }: { ready: boolean }) {
 
       {scenes.map(scene => {
         const { anchor, image } = chapters[scene.id];
-        const extension = image === 'building-lines' ? '.png' : '.webp';
         return (
           <div key={scene.id} id={scene.id} className={styles.marker} style={{ '--anchor': anchor / journeyDuration } as CSSProperties}>
             <section className={styles.staticChapter} aria-labelledby={'flow-static-' + scene.id}>
@@ -213,7 +212,7 @@ export default function FlowHero({ ready }: { ready: boolean }) {
               <h2 id={'flow-static-' + scene.id}><ChapterTitle scene={scene} /></h2>
               <p>{scene.intro}</p>
               <div className={styles.staticImage} data-image={image}>
-                <Image src={'/scenes/' + image + extension} fill sizes={buildingSizes} alt={images[image]} />
+                <Image src={'/scenes/' + image + '.webp'} fill sizes={buildingSizes} alt={images[image]} />
               </div>
               {scene.id === 'delivery' && <Milestones />}
               <ChapterPoints scene={scene} />

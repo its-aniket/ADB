@@ -108,18 +108,8 @@ body::-webkit-scrollbar {
 .wordmark{gap:17px;align-items:center;letter-spacing:normal}.wordmark .brand-descriptor{font-size:9px;letter-spacing:.17em;color:#8b7f81;font-weight:450;white-space:nowrap}.wordmark .brand-name{font-size:25px;letter-spacing:.18em;font-weight:700;line-height:1;border-left:1px solid #9b8f90;padding-left:18px}
 @media(max-width:1000px) and (min-width:701px){.site-header .brand-descriptor{display:none}.site-header .wordmark .brand-name{border:0;padding:0}}
 @media(max-width:700px){.wordmark{gap:12px}.wordmark .brand-descriptor{font-size:8px;letter-spacing:.13em}.wordmark .brand-name{font-size:24px;padding-left:13px}}
-/* Complete SETU wordmark, with tactile motion that preserves legibility. */
-.adb-logo{display:inline-flex;align-items:center;width:clamp(240px,32vw,430px);min-height:48px;flex-shrink:0;perspective:800px;touch-action:manipulation}
-.adb-logo svg{width:100%;height:auto;overflow:visible;transform:rotateY(var(--logo-tilt,0deg));transition:transform .35s ease}
-.adb-logo .logo-divider{transform-origin:484px 29px;transition:transform .35s ease,stroke .35s ease}
-.adb-logo .logo-monogram{transition:fill .35s ease}
-.adb-logo:focus-visible .logo-divider{transform:scaleY(1.2);stroke:#8a754c}
-.adb-logo:focus-visible .logo-monogram{fill:#8a754c}
-.adb-logo:active svg{transform:scale(.97)}
-@media(hover:hover){.adb-logo:hover .logo-divider{transform:scaleY(1.2);stroke:#8a754c}.adb-logo:hover .logo-monogram{fill:#8a754c}.adb-logo:hover svg{transform:rotateY(var(--logo-tilt,0deg)) translateY(-1px)}}
-@media(max-width:1100px) and (min-width:701px){.navigation{gap:15px}.adb-logo{width:30vw;min-width:215px}}
-@media(max-width:700px){.adb-logo{width:min(73vw,340px);min-width:0}.site-header{gap:12px}.menu-toggle{flex-shrink:0}}
-@media(prefers-reduced-motion:reduce){.adb-logo svg,.adb-logo:hover svg,.adb-logo:active svg,.adb-logo .logo-divider{transform:none!important}}
+@media(max-width:1100px) and (min-width:701px){.navigation{gap:15px}}
+@media(max-width:700px){.site-header{gap:12px}.menu-toggle{flex-shrink:0}}
 /* Shared motion language: restrained entrances, smooth reversible feedback. */
 :root{--motion-ease:cubic-bezier(.22,1,.36,1);--motion-fast:240ms;--motion-panel:350ms}
 .text-link,.photo-cta,.image-arrow,.filters button,.team-grid a,.navigation>a,.nav-services>a,.dialog-close{transition:color var(--motion-fast) var(--motion-ease),background-color var(--motion-fast) var(--motion-ease),border-color var(--motion-fast) var(--motion-ease),transform var(--motion-fast) var(--motion-ease)}
